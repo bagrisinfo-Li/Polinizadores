@@ -5,7 +5,10 @@
   const params = new URLSearchParams(location.search);
   if (params.get("error")) $("#msg-error").textContent = "El enlace no es válido o ya venció.";
 
-  const r = await api("GET", "/api/yo");
+  const r = await api("GET", "/api/yo").catch(() => ({ ok: false, status: 0 }));
+  if (r.status === 404 || r.status === 0) {   // sitio estatico sin API (demostracion)
+    $("#demo").hidden = false; return;
+  }
   if (!r.ok) { $("#pedir").hidden = false; $("#f-enlace").onsubmit = async (e) => { e.preventDefault(); const x = await api("POST", "/api/enlace", { correo: $("#correo").value }); $("#est-enlace").textContent = x.ok ? "Si el correo está registrado, recibirás un enlace en unos minutos." : "Intenta más tarde."; }; return; }
   let yo = await r.json();
   const [tax, muni] = await Promise.all([fetch("data/taxonomia.json").then((x) => x.json()), fetch("data/municipios.json").then((x) => x.json())]);

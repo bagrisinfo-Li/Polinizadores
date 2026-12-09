@@ -1,4 +1,4 @@
-import { writeFileSync, renameSync, existsSync } from "node:fs";
+import { writeFileSync, renameSync, existsSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { db } from "./db.js";
 import { descifrar } from "./seguridad.js";
@@ -39,4 +39,24 @@ export function exportarDirectorio() {
   writeFileSync(tmp, JSON.stringify({ demo: false, temas: TAXONOMIA.temas, redes: TAXONOMIA.redes, personas }));
   renameSync(tmp, destino);                       // escritura atomica
   return personas.length;
+}
+
+export function exportarActividades() {
+  const base = `FROM {t} x JOIN personas p ON p.id = x.persona_id WHERE x.estatus = 'publicado' AND p.publicar = 1`;
+  const autor = (r) => ({ id: r.persona_id, nombre: r.autor_nombre, institucion: r.autor_inst });
+  const eventos = db.prepare(`SELECT x.*, p.nombre autor_nombre, p.institucion autor_inst ${base.replace("{t}", "eventos")} ORDER BY x.fecha_inicio`).all().map((r) => ({
+    id: r.id, titulo: r.titulo, tipo: r.tipo, fecha_inicio: r.fecha_inicio, fecha_fin: r.fecha_fin || undefined, modalidad: r.modalidad,
+    estado: r.estado_geo || undefined, lugar: r.lugar || undefined, descripcion: r.descripcion, url: r.url || undefined, autor: autor(r) }));
+  const galeria = db.prepare(`SELECT x.*, p.nombre autor_nombre, p.institucion autor_inst ${base.replace("{t}", "galeria")} ORDER BY x.creado DESC`).all().map((r) => ({
+    id: r.id, imagen: `fotos/galeria/${r.id}.webp`, miniatura: `fotos/galeria/${r.id}_m.webp`, pie: r.pie, fecha: r.creado.slice(0, 10), autor: autor(r) }));
+  const enlaces = db.prepare(`SELECT x.*, p.nombre autor_nombre, p.institucion autor_inst ${base.replace("{t}", "enlaces")} ORDER BY x.creado DESC`).all().map((r) => ({
+    id: r.id, tipo: r.tipo, titulo: r.titulo, url: r.url, fecha: r.creado.slice(0, 10), autor: autor(r) }));
+  const destino = path.join(PUBLIC_DIR, "data", "actividades.json"), tmp = destino + ".tmp";
+  writeFileSync(tmp, JSON.stringify({ demo: false, eventos, galeria, enlaces }));
+  renameSync(tmp, destino);
+  return { eventos: eventos.length, galeria: galeria.length, enlaces: enlaces.length };
+}
+export function exportarTodo() { exportarActividades(); return exportarDirectorio(); }
+export function borrarArchivosGaleria(id) {
+  for (const f of [`${id}.webp`, `${id}_m.webp`]) { const p = path.join(PUBLIC_DIR, "fotos", "galeria", f); if (existsSync(p)) unlinkSync(p); }
 }

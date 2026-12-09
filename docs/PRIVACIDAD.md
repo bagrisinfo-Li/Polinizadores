@@ -12,6 +12,12 @@
 ## Autoservicio (API)
 Cada persona recibe un enlace personal de un solo uso por persona (vence a 30 días) que abre una sesión de 2 horas en una cookie HttpOnly. Desde ahí decide qué se publica, sube su foto (se re-codifica y se eliminan metadatos/GPS) o elimina todo su perfil. Correo y teléfono se guardan cifrados con AES-256-GCM (clave `DATA_KEY`); los mensajes de contacto no se almacenan, solo un conteo diario para limitar abuso.
 
+## Galería, actividades y enlaces
+- Solo pueden publicar personas que autorizaron su perfil público. Cada imagen exige declarar autoría y consentimiento de quienes aparecen, y sin menores de edad.
+- Las imágenes pasan por revisión (por defecto), se recodifican y pierden EXIF/GPS. Cada persona puede eliminar sus publicaciones; al borrar el perfil se borran también.
+- Los enlaces no incrustan contenido de terceros (no hay rastreadores de video o redes sociales al abrir el sitio).
+- Si alguien aparece en una imagen y pide retirarla, se elimina en cuanto lo solicite (ver plantilla de solicitud ARCO).
+
 ## Flujo manual de consentimiento (solo sin API)
 1. Envía un correo (desde la cuenta oficial de la ENCUSP/institución) a cada persona con: qué se publicará, para qué, un enlace al aviso y un formulario con tres casillas: *publicar perfil*, *mostrar mi correo*, *mostrar mi WhatsApp*.
 2. Registra las respuestas en `data/private/consentimientos.csv` (columnas `publicar_perfil`, `mostrar_correo`, `mostrar_whatsapp`, `fecha_consentimiento`, `evidencia`).

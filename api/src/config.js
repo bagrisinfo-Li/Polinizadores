@@ -23,3 +23,9 @@ export const KEY_ENC = Buffer.from(hkdfSync("sha256", base, "", "polinizadores-e
 export const KEY_MAC = Buffer.from(hkdfSync("sha256", base, "", "polinizadores-mac", 32));
 export const SMTP = env.SMTP_HOST ? { host: env.SMTP_HOST, port: +(env.SMTP_PORT || 465), secure: (env.SMTP_SECURE ?? "true") === "true", auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } } : null;
 export const MAIL_FROM = env.MAIL_FROM || "Directorio de Polinizadores <no-reply@localhost>";
+
+// Moderacion de contenido publicado por integrantes (eventos, galeria, enlaces):
+//   manual (por defecto): queda "pendiente" hasta que la administracion lo apruebe (scripts/moderar.js)
+//   automatica: se publica de inmediato y se retira despues si hace falta
+export const MODERACION = env.MODERACION === "automatica" ? "automatica" : "manual";
+export const ADMIN_EMAIL = env.ADMIN_EMAIL || "";

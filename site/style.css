@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--verde:#2f6b3a;--ambar:#e0a30b;--fondo:#faf8f1;--txt:#222;--gris:#666}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--fondo);color:var(--txt)}
 header{background:var(--verde);color:#fff;padding:1rem 1.2rem .5rem}header h1{margin:0;font-size:1.4rem}header p{margin:.2rem 0 .6rem;opacity:.9}
@@ -27,3 +28,12 @@ dialog textarea{width:100%;min-height:110px}footer{text-align:center;color:var(-
 .card .foto{float:right;width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 0 .4rem .6rem;border:2px solid var(--verde)}
 .card .of{font-size:.88rem}.card a{color:var(--verde)}#ap-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:.9rem;margin-bottom:1.5rem}
 .ficha h3{margin:.4rem 0 .1rem}#ap-eventos .card{margin:.4rem 0}
+
+.leyenda{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0;font-size:.85rem}.ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:.3rem;vertical-align:-1px}
+
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem}
+.galeria button{padding:0;border:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.lb img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
+.fecha{display:inline-block;background:var(--verde,#2f6b3a);color:#fff;border-radius:6px;padding:.1rem .5rem;margin-right:.4rem;font-size:.85rem}
+.aviso{background:#fff7dc;border:1px solid #e6cf7a;border-radius:8px;padding:.7rem .9rem;font-size:.92rem;margin-bottom:.8rem}

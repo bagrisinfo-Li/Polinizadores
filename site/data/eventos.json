@@ -1,5 +1,5 @@
 {
- "nota": "Agrega eventos de las redes con un Pull Request: titulo, fecha (AAAA-MM-DD), lugar o enlace y organizador.",
+ "nota": "Fechas fijas del calendario. Los eventos de las redes los publican las personas integrantes desde su enlace personal.",
  "eventos": [
   {
    "id": "dia-abejas",

@@ -19,6 +19,8 @@
     <button data-tab="mapa">Mapa</button>
     <button data-tab="red">Red de colaboración</button>
     <button data-tab="aprende">Aprende</button>
+    <button data-tab="actividades">Actividades</button>
+    <button data-tab="galeria">Galería y enlaces</button>
     <button data-tab="datos">Panorama</button>
     <button data-tab="privacidad">Privacidad</button>
   </nav>
@@ -26,11 +28,11 @@
 <main>
   <section id="filtros">
     <input id="q" type="search" placeholder="Buscar por nombre, institución o palabra clave…" aria-label="Buscar">
-    <select id="f-tema"><option value="">Todos los temas</option></select>
+    <select id="f-tema" class="solo-buscar"><option value="">Todos los temas</option></select>
     <select id="f-red"><option value="">Todas las redes</option></select>
     <select id="f-estado"><option value="">Todos los estados</option></select>
     <select id="f-act"><option value="">Todas las actividades</option></select>
-    <label><input type="checkbox" id="f-coord"> Dispuesto/a a coordinar</label>
+    <label class="solo-buscar"><input type="checkbox" id="f-coord"> Dispuesto/a a coordinar</label>
     <label>Índice ≥ <select id="f-idx"><option value="0">cualquiera</option><option>2</option><option>3</option><option>4</option></select></label>
     <button id="limpiar">Limpiar</button>
     <span id="conteo"></span>
@@ -45,12 +47,29 @@
       <label>Color: <select id="red-color"><option value="red">Red ENCUSP</option><option value="estado">Estado</option></select></label>
     </div>
     <svg id="grafo" role="img" aria-label="Mapa de interacciones y redes"></svg>
+    <div id="red-leyenda" class="leyenda"></div>
     <p class="nota">Las líneas indican afinidad potencial (comparten temas/actividades), no colaboraciones confirmadas. El tamaño es el índice de colaboración.</p>
   </section>
   <section id="tab-aprende" class="tab">
     <div class="ctl"><label>Para: <select id="ap-pub"><option value="">Todas las personas</option><option value="ciudadania">Ciudadanía</option><option value="redes">Integrantes de las redes</option></select></label>
     <label>Tema: <select id="ap-cat"></select></label></div>
-    <div id="ap-lista"></div><div id="ap-eventos"></div>
+    <div id="ap-lista"></div>
+  </section>
+  <section id="tab-actividades" class="tab">
+    <div id="ac-demo" class="aviso" hidden>Datos de demostración: las actividades son ficticias.</div>
+    <p class="nota">Eventos publicados por las personas integrantes de las redes. <a href="publicar.html">Publicar mi actividad</a></p>
+    <div class="ctl"><input id="ac-q" type="search" placeholder="Buscar actividad" aria-label="Buscar actividad">
+      <label>Tipo: <select id="ac-tipo"><option value="">Todos</option><option>taller</option><option>curso</option><option>congreso</option><option>jornada</option><option>monitoreo</option><option>charla</option><option>otro</option></select></label>
+      <label>Estado: <select id="ac-estado"><option value="">Todos</option></select></label>
+      <label><input type="checkbox" id="ac-pasados"> Ver también pasadas</label></div>
+    <div id="ac-lista"></div><h3>Fechas importantes</h3><div id="ac-fijas"></div>
+  </section>
+  <section id="tab-galeria" class="tab">
+    <p class="nota">Imágenes y enlaces compartidos por integrantes, que declaran ser autores y contar con el consentimiento de las personas que aparecen. <a href="publicar.html">Compartir material</a></p>
+    <h3>Galería</h3><div id="ga-grid" class="galeria"></div>
+    <h3>Videos, redes sociales y recursos</h3>
+    <div class="ctl"><label>Tipo: <select id="en-tipo"><option value="">Todos</option><option value="video">Videos</option><option value="red_social">Redes sociales</option><option value="documento">Documentos</option><option value="sitio">Sitios</option></select></label></div>
+    <div id="en-lista"></div>
   </section>
   <section id="tab-datos" class="tab"><div id="panorama"></div></section>
   <section id="tab-privacidad" class="tab prose">
@@ -71,5 +90,6 @@
 <script src="vendor/d3.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="actividades.js"></script>
 </body>
 </html>

@@ -38,6 +38,21 @@ CREATE TABLE IF NOT EXISTS tokens (
 CREATE TABLE IF NOT EXISTS sesiones (
   hash TEXT PRIMARY KEY, persona_id TEXT NOT NULL REFERENCES personas(id) ON DELETE CASCADE, expira TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS eventos (
+  id TEXT PRIMARY KEY, persona_id TEXT NOT NULL REFERENCES personas(id) ON DELETE CASCADE,
+  titulo TEXT NOT NULL, tipo TEXT, fecha_inicio TEXT NOT NULL, fecha_fin TEXT, modalidad TEXT,
+  estado_geo TEXT DEFAULT '', lugar TEXT DEFAULT '', descripcion TEXT DEFAULT '', url TEXT DEFAULT '',
+  estatus TEXT NOT NULL DEFAULT 'pendiente', creado TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS galeria (
+  id TEXT PRIMARY KEY, persona_id TEXT NOT NULL REFERENCES personas(id) ON DELETE CASCADE,
+  pie TEXT DEFAULT '', estatus TEXT NOT NULL DEFAULT 'pendiente', creado TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS enlaces (
+  id TEXT PRIMARY KEY, persona_id TEXT NOT NULL REFERENCES personas(id) ON DELETE CASCADE,
+  tipo TEXT NOT NULL, titulo TEXT NOT NULL, url TEXT NOT NULL,
+  estatus TEXT NOT NULL DEFAULT 'pendiente', creado TEXT DEFAULT (datetime('now'))
+);
 CREATE TABLE IF NOT EXISTS contactos_log (   -- solo conteo para limitar abuso; sin contenido de mensajes
   destinatario TEXT NOT NULL, fecha TEXT DEFAULT (datetime('now'))
 );

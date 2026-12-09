@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Publicar actividades · Directorio de Polinizadores</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ fieldset{border:1px solid #d8d4c2;border-radius:10px;background:#fff;padding:.8rem 1rem;margin-bottom:1rem;max-width:760px}
+ legend{font-weight:600;padding:0 .4rem}label.b{display:block;margin:.5rem 0 .15rem}input[type=text],input[type=url],input[type=date],textarea,select{width:100%}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+ .aviso{background:#fff7dc;border:1px solid #e6cf7a;border-radius:8px;padding:.7rem .9rem;font-size:.92rem;max-width:760px}.ok{color:#1d6b2b}.err{color:#a11}
+ .est{font-size:.8rem;border-radius:6px;padding:.05rem .4rem;background:#eee}.est.publicado{background:#d7f0dc}.est.pendiente{background:#fff0c2}.est.rechazado{background:#f6d2d2}
+ .fila{display:flex;gap:.6rem;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding:.35rem 0}.fila img{width:56px;height:42px;object-fit:cover;border-radius:4px}
+</style>
+</head>
+<body>
+<header><h1>🐝 Publicar actividades, imágenes y enlaces</h1><p>Lo que publiques aparecerá en las pestañas Actividades y Galería del directorio.</p></header>
+<main>
+ <div id="demo" class="aviso" hidden><b>Esta es una demostración.</b> La publicación solo funciona en el sitio oficial, con tu enlace personal recibido por correo.</div>
+ <div id="sinsesion" class="aviso" hidden>Tu enlace personal venció o no es válido. Pide uno nuevo desde <a href="perfil.html">tu perfil</a>.</div>
+ <div id="nopub" class="aviso" hidden>Para publicar necesitas autorizar que tu perfil sea público. Actívalo en <a href="perfil.html">tu perfil</a>.</div>
+ <div id="app" hidden>
+  <p class="aviso" id="modnota"></p><p id="msg" role="status"></p>
+  <fieldset><legend>Nueva actividad o evento</legend>
+   <form id="f-ev">
+    <label class="b" for="ev-titulo">Título</label><input type="text" id="ev-titulo" maxlength="120" required>
+    <div class="grid2"><div><label class="b" for="ev-tipo">Tipo</label><select id="ev-tipo"><option>taller</option><option>curso</option><option>congreso</option><option>jornada</option><option>monitoreo</option><option>charla</option><option>otro</option></select></div>
+    <div><label class="b" for="ev-mod">Modalidad</label><select id="ev-mod"><option>presencial</option><option>virtual</option><option>mixta</option></select></div>
+    <div><label class="b" for="ev-ini">Fecha de inicio</label><input type="date" id="ev-ini" required></div>
+    <div><label class="b" for="ev-fin">Fecha de fin (opcional)</label><input type="date" id="ev-fin"></div>
+    <div><label class="b" for="ev-estado">Estado</label><select id="ev-estado"><option value="">Sin estado / en línea</option></select></div>
+    <div><label class="b" for="ev-lugar">Lugar</label><input type="text" id="ev-lugar" maxlength="120"></div></div>
+    <label class="b" for="ev-desc">Descripción</label><textarea id="ev-desc" maxlength="600"></textarea>
+    <label class="b" for="ev-url">Enlace con más información (https://)</label><input type="url" id="ev-url">
+    <p><button>Publicar actividad</button></p>
+   </form>
+  </fieldset>
+  <fieldset><legend>Nueva imagen para la galería</legend>
+   <form id="f-ga">
+    <input type="file" id="ga-file" accept="image/jpeg,image/png,image/webp" required><small> JPG, PNG o WebP, hasta 5 MB. Se elimina la ubicación (GPS) y otros metadatos.</small>
+    <label class="b" for="ga-pie">Pie de foto</label><input type="text" id="ga-pie" maxlength="140" required>
+    <label class="b"><input type="checkbox" id="ga-ok"> Declaro que soy autor/a de la imagen, que las personas que aparecen dieron su consentimiento y que no aparecen menores de edad.</label>
+    <p><button>Subir imagen</button></p>
+   </form>
+  </fieldset>
+  <fieldset><legend>Nuevo enlace (video, red social, documento o sitio)</legend>
+   <form id="f-en">
+    <div class="grid2"><div><label class="b" for="en-tipo">Tipo</label><select id="en-tipo"><option value="video">Video (YouTube, Vimeo, Facebook, TikTok)</option><option value="red_social">Red social</option><option value="documento">Documento</option><option value="sitio">Sitio web</option></select></div>
+    <div><label class="b" for="en-titulo">Título</label><input type="text" id="en-titulo" maxlength="120" required></div></div>
+    <label class="b" for="en-url">Dirección (https://)</label><input type="url" id="en-url" required>
+    <p><button>Publicar enlace</button></p>
+   </form>
+  </fieldset>
+  <fieldset><legend>Lo que has enviado</legend><div id="mis"></div></fieldset>
+  <p><a href="perfil.html">← Volver a mi perfil</a> · <a href="index.html">Ir al directorio</a></p>
+ </div>
+</main>
+<script src="publicar.js"></script>
+</body>
+</html>

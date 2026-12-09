@@ -9,7 +9,8 @@ import path from "node:path";
 import { db } from "./db.js";
 import { BASE_URL, PORT, HOST, PUBLIC_DIR, TOKEN_DIAS, SESION_HORAS, TAXONOMIA } from "./config.js";
 import { cifrar, descifrar, hashCorreo, hashToken, nuevoToken } from "./seguridad.js";
-import { aPerfil, exportarDirectorio } from "./exportar.js";
+import { aPerfil, exportarDirectorio, exportarTodo, borrarArchivosGaleria } from "./exportar.js";
+import { registrarPublicaciones } from "./publicaciones.js";
 import { enviar } from "./correo.js";
 
 const FOTOS = path.join(PUBLIC_DIR, "fotos");
@@ -83,7 +84,7 @@ export function crearApp() {
       /^\d{5}$/.test(b.municipio_cve || "") ? b.municipio_cve : "", JSON.stringify(solo(b.redes?.map(String), Object.keys(T.redes)).map(Number)),
       JSON.stringify(solo(b.temas?.map(String), Object.keys(T.temas)).map(Number)), JSON.stringify(solo(b.actividades, T.actividades)),
       txt(b.descripcion, 700), txt(b.ofrezco, 300), txt(b.busco, 300), JSON.stringify(enlaces), b.coordina ? 1 : 0, telefono, publicar, mc, mw, cons, p.id);
-    exportarDirectorio();
+    exportarTodo();
     return aPerfil(db.prepare("SELECT * FROM personas WHERE id=?").get(p.id));
   });
 
@@ -109,8 +110,10 @@ export function crearApp() {
   // Derecho de cancelacion: borra todo
   app.delete("/api/yo", { preHandler: requiere }, async (req, reply) => {
     const f = path.join(FOTOS, `${req.persona.id}.webp`); if (existsSync(f)) unlinkSync(f);
-    db.prepare("DELETE FROM personas WHERE id=?").run(req.persona.id);   // cascada: tokens y sesiones
-    exportarDirectorio(); reply.clearCookie("sid", { path: "/" }); return { ok: true };
+    const gal = db.prepare("SELECT id FROM galeria WHERE persona_id=?").all(req.persona.id);
+    db.prepare("DELETE FROM personas WHERE id=?").run(req.persona.id);   // cascada: tokens, sesiones, eventos, galeria, enlaces
+    gal.forEach((g) => borrarArchivosGaleria(g.id));
+    exportarTodo(); reply.clearCookie("sid", { path: "/" }); return { ok: true };
   });
 
   app.post("/api/salir", async (req, reply) => {
@@ -132,6 +135,8 @@ export function crearApp() {
       text: `Hola ${dest.nombre},\n\nAlguien te escribio desde el Directorio de Polinizadores de Mexico (${BASE_URL}). Puedes responder directamente a este correo (${b.de}).\n\n----\n${txt(b.mensaje, 2000)}\n----\n\nNo compartimos tu correo con quien te escribe. Para dejar de recibir mensajes o retirar tu perfil, usa tu enlace personal o escribe a quien administra el directorio.` });
     return { ok: true };
   });
+
+  registrarPublicaciones(app, requiere);
 
   app.setErrorHandler((err, req, reply) => {
     if (err.statusCode && err.statusCode < 500) return reply.code(err.statusCode).send({ error: err.message });
@@ -162,6 +167,6 @@ El enlace es personal (no lo reenvíes) y vence en ${TOKEN_DIAS} días. Si no lo
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const app = crearApp();
-  exportarDirectorio();
+  exportarTodo();
   app.listen({ port: PORT, host: HOST }).then(() => console.log(`API en http://${HOST}:${PORT}`));
 }

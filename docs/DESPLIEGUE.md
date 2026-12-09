@@ -60,8 +60,19 @@ Copia periódicamente `/datos/respaldos` (volumen `polinizadores-datos`) a tu di
 
 ## 7. Qué puedes configurar
 - Municipios: `site/data/municipios.json` (INEGI; un punto por municipio). Se regenera con `scripts/build_municipios.py`.
-- Contenido de "Aprende": `site/data/contenido.json` y `eventos.json`.
+- Contenido de "Aprende": `site/data/contenido.json`; fechas fijas del calendario: `site/data/eventos.json`.
 - Moderación: para retirar a alguien, que use su enlace; o borra su fila en SQLite y vuelve a ejecutar el export (reinicia el contenedor).
+
+## 8. Actividades, galería y enlaces (moderación)
+Las personas integrantes publican desde `publicar.html` (con su enlace personal). Con `MODERACION=manual` (por defecto) todo queda *pendiente* hasta que lo apruebes; con `automatica` se publica al instante. Si defines `ADMIN_EMAIL` recibes un aviso por cada pendiente.
+
+```bash
+docker exec polinizadores-api node scripts/moderar.js listar
+docker exec polinizadores-api node scripts/moderar.js aprobar evento ID      # o galeria / enlace
+docker exec polinizadores-api node scripts/moderar.js rechazar galeria ID
+docker exec polinizadores-api node scripts/moderar.js aprobar todo
+```
+Las imágenes se guardan en `/var/www/polinizadores/fotos/galeria/` (se vuelven a codificar a WebP y se les quitan los metadatos). Los enlaces solo se aceptan de dominios permitidos (YouTube, Vimeo, Facebook, Instagram, X, LinkedIn, TikTok, Threads, Bluesky) y se muestran como enlace saliente, sin incrustar contenido de terceros.
 
 ## Riesgos que quedan
 - El correo/WhatsApp opt-in se publica en base64 (ofuscado, no cifrado).

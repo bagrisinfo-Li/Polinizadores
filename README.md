@@ -11,7 +11,9 @@ Sitio abierto para que cualquier persona interesada pueda **encontrar a investig
 | Búsqueda por texto, tema (10 temas ENCUSP), red (1–3), estado, actividad, disposición a coordinar | ✅ |
 | Mapa por estado y por municipio (INEGI; nunca domicilios) | ✅ |
 | Enlace personal por correo para que cada integrante complete su perfil, suba foto y decida qué publicar | ✅ (`api/`, `site/perfil.html`) |
-| Sección "Aprende": fichas con fuentes y calendario para integrantes y ciudadanía | ✅ (`site/data/contenido.json`) |
+| Sección "Aprende": fichas con fuentes para integrantes y ciudadanía | ✅ (`site/data/contenido.json`) |
+| "Actividades": calendario de eventos publicados por integrantes (filtros, exportar .ics) | ✅ (con moderación) |
+| "Galería y enlaces": imágenes, videos y redes sociales de integrantes | ✅ (con moderación, sin incrustar terceros) |
 | Grafo de interacciones (afinidad, misma institución, mismo estado) | ✅ |
 | Índice de colaboración de 0 a 5 estrellas, con fórmula pública | ✅ ([docs/PUNTAJES.md](docs/PUNTAJES.md)) |
 | Contacto por formulario con reenvío (sin exponer correos) | ✅ requiere configurar endpoint |

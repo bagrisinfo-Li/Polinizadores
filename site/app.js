@@ -21,7 +21,8 @@
   fill($("#f-estado"), [...new Set(P.flatMap((p) => p.estados))].sort());
   fill($("#f-act"), [...new Set(P.flatMap((p) => p.actividades))].sort());
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const F = () => ({ q: norm($("#q").value.trim()), tema: $("#f-tema").value, red: $("#f-red").value, estado: $("#f-estado").value, act: $("#f-act").value, coord: $("#f-coord").checked, idx: +$("#f-idx").value });
+  let TAB = "buscar";   // tema y "coordinar" solo filtran en Buscar; en Mapa y Red se ignoran
+  const F = () => { const b = TAB === "buscar"; return { q: norm($("#q").value.trim()), tema: b ? $("#f-tema").value : "", red: $("#f-red").value, estado: $("#f-estado").value, act: $("#f-act").value, coord: b && $("#f-coord").checked, idx: +$("#f-idx").value }; };
   const match = (p, f) =>
     (!f.q || norm([p.nombre, p.institucion, p.descripcion, p.actividades.join(" "), p.temas.map((t) => DB.temas[t]).join(" ")].join(" ")).includes(f.q)) &&
     (!f.tema || p.temas.includes(+f.tema)) && (!f.red || p.redes.includes(+f.red)) &&
@@ -132,7 +133,7 @@
   const L_ = window.L;
   function initMap() {
     mapa = L_.map("mapa").setView([23.6, -102.5], 5);
-    L_.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", maxZoom: 9 }).addTo(mapa);
+    L_.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", maxZoom: 9, referrerPolicy: "origin" }).addTo(mapa);
     capa = L_.layerGroup().addTo(mapa); drawMap(filtered());
   }
 
@@ -152,6 +153,8 @@
     }
     const color = d3.scaleOrdinal(d3.schemeTableau10);
     const key = (n) => (col === "red" ? "Red " + (n.redes[0] || "?") : n.estados[0] || "—");
+    const claves = [...new Set(nodes.map(key))].sort();
+    $("#red-leyenda").innerHTML = claves.map((k) => `<span class="ley"><i style="background:${color(k)}"></i>${esc(k)}</span>`).join("") + (col === "red" ? '<span class="nota"> (se colorea por la primera red de cada persona)</span>' : "") + `<span class="nota"> · ${nodes.length} personas, ${links.length} conexiones</span>`;
     const g = svg.append("g");
     svg.call(d3.zoom().scaleExtent([.3, 4]).on("zoom", (ev) => g.attr("transform", ev.transform)));
     const ln = g.selectAll("line").data(links).join("line").attr("stroke", "#bbb").attr("stroke-opacity", .5);
@@ -177,7 +180,7 @@
   let aprendeListo = false;
   async function aprende() {
     if (aprendeListo) return; aprendeListo = true;
-    const [c, ev] = await Promise.all([fetch("data/contenido.json").then((r) => r.json()), fetch("data/eventos.json").then((r) => r.json())]);
+    const c = await fetch("data/contenido.json").then((r) => r.json());
     const cats = [...new Set(c.fichas.map((f) => f.categoria))];
     $("#ap-cat").innerHTML = '<option value="">Todos los temas</option>' + cats.map((x) => `<option>${esc(x)}</option>`).join("");
     const pintar = () => {
@@ -187,14 +190,17 @@
          <p class="of"><b>Fuentes:</b> ${f.fuentes.filter((x) => /^https:\/\//.test(x.url)).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.titulo)}</a>`).join("; ")}</p></article>`).join("");
     };
     ["#ap-pub", "#ap-cat"].forEach((x) => $(x).addEventListener("input", pintar)); pintar();
-    $("#ap-eventos").innerHTML = "<h3>Calendario</h3>" + ev.eventos.map((e) => `<div class="card"><b>${esc(e.titulo)}</b> · ${esc(e.fecha || e.recurrente || "")}<br>${esc(e.descripcion || "")} ${e.url && /^https:\/\//.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Más información</a>` : ""}</div>`).join("") + `<p class="nota">${esc(ev.nota)}</p>`;
   }
 
   // ---------- pestañas ----------
   function show(t) {
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
     document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === "tab-" + t));
+    TAB = t;
     $("#filtros").style.display = ["buscar", "mapa", "red"].includes(t) ? "flex" : "none";
+    document.querySelectorAll(".solo-buscar").forEach((e) => (e.style.display = t === "buscar" ? "" : "none"));
+    if (t === "buscar" || t === "mapa") render();
+    document.dispatchEvent(new CustomEvent("pestana", { detail: t }));
     if (t === "aprende") aprende();
     if (t === "mapa") { if (!mapa) initMap(); setTimeout(() => mapa.invalidateSize(), 50); }
     if (t === "red") drawNet();

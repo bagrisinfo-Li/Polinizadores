@@ -1,0 +1,217 @@
+{
+ "demo": true,
+ "eventos": [
+  {
+   "id": "e1",
+   "titulo": "Taller de jardines para polinizadores (DEMO)",
+   "tipo": "taller",
+   "modalidad": "presencial",
+   "fecha_inicio": "2027-03-12",
+   "fecha_fin": "2027-03-12",
+   "estado": "Yucatán",
+   "lugar": "Mérida",
+   "descripcion": "Actividad ficticia para probar el calendario.",
+   "url": "https://ejemplo.org/evento",
+   "autor": {
+    "id": "demo1",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "e2",
+   "titulo": "Curso en línea: abejas nativas sin aguijón (DEMO)",
+   "tipo": "curso",
+   "modalidad": "virtual",
+   "fecha_inicio": "2027-04-05",
+   "fecha_fin": "2027-04-23",
+   "lugar": "En línea",
+   "descripcion": "Evento ficticio de varias semanas.",
+   "url": "https://ejemplo.org/evento",
+   "autor": {
+    "id": "demo2",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "e3",
+   "titulo": "Jornada de monitoreo participativo (DEMO)",
+   "tipo": "monitoreo",
+   "modalidad": "mixta",
+   "fecha_inicio": "2027-05-20",
+   "estado": "Oaxaca",
+   "lugar": "Oaxaca de Juárez",
+   "descripcion": "Ejemplo del Día Mundial de las Abejas.",
+   "url": "https://ejemplo.org/evento",
+   "autor": {
+    "id": "demo3",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "e4",
+   "titulo": "Charla: plaguicidas y polinizadores (DEMO)",
+   "tipo": "charla",
+   "modalidad": "virtual",
+   "fecha_inicio": "2027-02-18",
+   "lugar": "En línea",
+   "descripcion": "Evento ficticio.",
+   "url": "https://ejemplo.org/evento",
+   "autor": {
+    "id": "demo4",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "e5",
+   "titulo": "Congreso de polinizadores (DEMO, ya ocurrido)",
+   "tipo": "congreso",
+   "modalidad": "presencial",
+   "fecha_inicio": "2026-10-14",
+   "fecha_fin": "2026-10-16",
+   "estado": "Ciudad de México",
+   "lugar": "Coyoacán",
+   "descripcion": "Evento pasado de ejemplo.",
+   "url": "https://ejemplo.org/evento",
+   "autor": {
+    "id": "demo5",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  }
+ ],
+ "galeria": [
+  {
+   "id": "g1",
+   "imagen": "demo/galeria/g1.webp",
+   "miniatura": "demo/galeria/g1_m.webp",
+   "pie": "Imagen de demostración 1. No corresponde a una actividad real.",
+   "fecha": "2026-12-01",
+   "autor": {
+    "id": "demo1",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "g2",
+   "imagen": "demo/galeria/g2.webp",
+   "miniatura": "demo/galeria/g2_m.webp",
+   "pie": "Imagen de demostración 2. No corresponde a una actividad real.",
+   "fecha": "2026-12-01",
+   "autor": {
+    "id": "demo2",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "g3",
+   "imagen": "demo/galeria/g3.webp",
+   "miniatura": "demo/galeria/g3_m.webp",
+   "pie": "Imagen de demostración 3. No corresponde a una actividad real.",
+   "fecha": "2026-12-01",
+   "autor": {
+    "id": "demo3",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "g4",
+   "imagen": "demo/galeria/g4.webp",
+   "miniatura": "demo/galeria/g4_m.webp",
+   "pie": "Imagen de demostración 4. No corresponde a una actividad real.",
+   "fecha": "2026-12-01",
+   "autor": {
+    "id": "demo4",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "g5",
+   "imagen": "demo/galeria/g5.webp",
+   "miniatura": "demo/galeria/g5_m.webp",
+   "pie": "Imagen de demostración 5. No corresponde a una actividad real.",
+   "fecha": "2026-12-01",
+   "autor": {
+    "id": "demo5",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "g6",
+   "imagen": "demo/galeria/g6.webp",
+   "miniatura": "demo/galeria/g6_m.webp",
+   "pie": "Imagen de demostración 6. No corresponde a una actividad real.",
+   "fecha": "2026-12-01",
+   "autor": {
+    "id": "demo6",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  }
+ ],
+ "enlaces": [
+  {
+   "id": "l1",
+   "tipo": "video",
+   "titulo": "(DEMO) Video de ejemplo",
+   "url": "https://www.youtube.com/",
+   "autor": {
+    "id": "demo1",
+    "nombre": "Persona Demo",
+    "institucion": ""
+   }
+  },
+  {
+   "id": "l2",
+   "tipo": "red_social",
+   "titulo": "(DEMO) Colectivo en Instagram",
+   "url": "https://www.instagram.com/",
+   "autor": {
+    "id": "demo2",
+    "nombre": "Persona Demo",
+    "institucion": ""
+   }
+  },
+  {
+   "id": "l3",
+   "tipo": "red_social",
+   "titulo": "(DEMO) Página de Facebook",
+   "url": "https://www.facebook.com/",
+   "autor": {
+    "id": "demo3",
+    "nombre": "Persona Demo",
+    "institucion": ""
+   }
+  },
+  {
+   "id": "l4",
+   "tipo": "documento",
+   "titulo": "Estrategia Nacional de Polinizadores (ENCUSP)",
+   "url": "https://dof.gob.mx/2021/AGRICULTURA/EstrategiaPolinizadores.pdf",
+   "autor": {
+    "id": "demo4",
+    "nombre": "Persona Demo",
+    "institucion": ""
+   }
+  },
+  {
+   "id": "l5",
+   "tipo": "sitio",
+   "titulo": "NaturaLista, ciencia ciudadana",
+   "url": "https://www.naturalista.mx",
+   "autor": {
+    "id": "demo5",
+    "nombre": "Persona Demo",
+    "institucion": ""
+   }
+  }
+ ]
+}
