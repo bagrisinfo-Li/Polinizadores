@@ -1,0 +1,24 @@
+# Solo la API. El sitio estatico lo sirve el nginx compartido del servidor desde /var/www/polinizadores.
+services:
+  polinizadores-api:
+    build: ../api
+    container_name: polinizadores-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PUBLIC_DIR: /public
+      DB_PATH: /datos/perfiles.db
+      HOST: 0.0.0.0
+    ports: ["127.0.0.1:4010:4010"]          # solo localhost; lo expone el nginx
+    volumes:
+      - /var/www/polinizadores:/public       # la API escribe data/directorio.json y fotos/
+      - polinizadores-datos:/datos           # base de datos SQLite (privada, fuera de /public)
+    mem_limit: 256m
+    cpus: 0.5
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "3" } }
+volumes:
+  polinizadores-datos:

@@ -12,12 +12,13 @@
 <body>
 <header>
   <h1>🐝 Directorio de polinizadores de México</h1>
-  <p id="sub">Encuentra personas por tema y ubicación, conecta y colabora.</p>
+  <p id="sub">Encuentra personas por tema y ubicación, conecta y colabora. <a href="perfil.html" style="color:#fff;text-decoration:underline">¿Eres integrante? Edita tu perfil</a></p>
   <div id="aviso-demo" hidden>⚠️ Estás viendo <b>datos ficticios de demostración</b>. Ninguna persona es real.</div>
   <nav>
     <button data-tab="buscar" class="on">Buscar</button>
     <button data-tab="mapa">Mapa</button>
     <button data-tab="red">Red de colaboración</button>
+    <button data-tab="aprende">Aprende</button>
     <button data-tab="datos">Panorama</button>
     <button data-tab="privacidad">Privacidad</button>
   </nav>
@@ -36,7 +37,7 @@
   </section>
 
   <section id="tab-buscar" class="tab on"><div id="lista"></div></section>
-  <section id="tab-mapa" class="tab"><div id="mapa"></div><p class="nota">Ubicación a nivel de <b>estado</b>, nunca domicilios. Haz clic en un estado para filtrar.</p></section>
+  <section id="tab-mapa" class="tab"><div class="ctl"><label>Nivel: <select id="map-nivel"><option value="estado">Estado</option><option value="municipio">Municipio</option></select></label></div><div id="mapa"></div><p class="nota" id="map-nota"></p></section>
   <section id="tab-red" class="tab">
     <div class="ctl">
       <label>Conectar por:
@@ -46,6 +47,11 @@
     <svg id="grafo" role="img" aria-label="Mapa de interacciones y redes"></svg>
     <p class="nota">Las líneas indican afinidad potencial (comparten temas/actividades), no colaboraciones confirmadas. El tamaño es el índice de colaboración.</p>
   </section>
+  <section id="tab-aprende" class="tab">
+    <div class="ctl"><label>Para: <select id="ap-pub"><option value="">Todas las personas</option><option value="ciudadania">Ciudadanía</option><option value="redes">Integrantes de las redes</option></select></label>
+    <label>Tema: <select id="ap-cat"></select></label></div>
+    <div id="ap-lista"></div><div id="ap-eventos"></div>
+  </section>
   <section id="tab-datos" class="tab"><div id="panorama"></div></section>
   <section id="tab-privacidad" class="tab prose">
     <h2>Privacidad y datos personales</h2>
@@ -54,6 +60,7 @@
       <li>Nunca se publican domicilios; la ubicación es por estado.</li>
       <li>El correo y el teléfono <b>no se muestran</b> salvo que la persona lo haya autorizado. Por defecto, el contacto se hace con un formulario que reenvía tu mensaje sin revelar su correo.</li>
       <li>Puedes pedir la <b>corrección o eliminación</b> de tu perfil en cualquier momento (derechos ARCO).</li>
+      <li>Cada integrante recibe un <b>enlace personal</b> para completar su perfil, subir su foto y decidir qué se publica; puede retirarlo o borrarlo cuando quiera.</li>
       <li>Consulta el aviso completo en el repositorio: <code>docs/PRIVACIDAD.md</code>.</li>
     </ul>
   </section>

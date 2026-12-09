@@ -8,3 +8,8 @@ data/private/
 .env.*
 node_modules/
 __pycache__/
+api/data/
+api/node_modules/
+deploy/.env
+data/private/invitaciones.csv
+site/fotos/

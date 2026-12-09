@@ -7,6 +7,9 @@
   const DB = await resp.json();
   const P = DB.personas;
   if (DB.demo) $("#aviso-demo").hidden = false;
+  const MUNI = {}; // cve -> {n, e, lat, lon}
+  fetch("data/municipios.json").then((r) => r.json()).then((m) => { Object.entries(m).forEach(([e, l]) => l.forEach(([c, n, la, lo]) => (MUNI[c] = { n, e, lat: la, lon: lo }))); render(); }).catch(() => {});
+  const muniNombre = (p) => (p.municipio && MUNI[p.municipio] ? MUNI[p.municipio].n : "");
 
   // Coordenadas aproximadas (centroide) por estado: SOLO nivel estatal, por privacidad.
   const GEO = {"Aguascalientes":[21.88,-102.29],"Baja California":[30.0,-115.0],"Baja California Sur":[25.0,-111.7],"Campeche":[18.9,-90.4],"Chiapas":[16.5,-92.5],"Chihuahua":[28.8,-106.4],"Ciudad de México":[19.43,-99.13],"Coahuila":[27.3,-102.0],"Colima":[19.1,-103.9],"Durango":[24.9,-104.9],"Guanajuato":[21.0,-101.0],"Guerrero":[17.6,-99.9],"Hidalgo":[20.5,-98.9],"Jalisco":[20.6,-103.6],"Estado de México":[19.4,-99.7],"Michoacán":[19.4,-101.9],"Morelos":[18.7,-99.1],"Nayarit":[21.8,-104.9],"Nuevo León":[25.6,-99.9],"Oaxaca":[17.0,-96.7],"Puebla":[19.0,-97.9],"Querétaro":[20.8,-99.9],"Quintana Roo":[19.6,-88.0],"San Luis Potosí":[22.6,-100.4],"Sinaloa":[25.0,-107.5],"Sonora":[29.6,-110.9],"Tabasco":[17.9,-92.6],"Tamaulipas":[24.3,-98.6],"Tlaxcala":[19.4,-98.2],"Veracruz":[19.4,-96.4],"Yucatán":[20.8,-89.0],"Zacatecas":[23.3,-102.7]};
@@ -44,11 +47,15 @@
     const peer = r ? ` · pares: ${(+r.promedio).toFixed(1)}★ (${r.n})` : "";
     const chips = p.redes.map((x) => `<span class="chip red">Red ${x}</span>`).join("") +
       p.temas.map((t) => `<span class="chip">${esc(DB.temas[t])}</span>`).join("");
-    return `<article class="card"><h3>${esc(p.nombre)}</h3><div class="inst">${esc(p.institucion)}${p.estados.length ? " · " + esc(p.estados.join(", ")) : ""}</div>
+    const ln = p.enlaces || {}, links = [ln.orcid && ["ORCID", "https://orcid.org/" + ln.orcid], ln.web && ["Sitio", ln.web], ln.linkedin && ["LinkedIn", ln.linkedin], ln.instagram && ["Instagram", ln.instagram]].filter(Boolean)
+      .filter(([, u]) => /^https:\/\//.test(u)).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${t}</a>`).join(" · ");
+    const mun = muniNombre(p);
+    return `<article class="card">${p.foto ? `<img class="foto" loading="lazy" alt="Foto de ${esc(p.nombre)}" src="${esc(p.foto)}">` : ""}<h3>${esc(p.nombre)}</h3><div class="inst">${esc(p.institucion)}${p.estados.length ? " · " + esc((mun ? mun + ", " : "") + p.estados.join(", ")) : ""}</div>
       <div class="stars" title="Índice de colaboración (ver docs/PUNTAJES.md)">${stars(p.indice)} <small>${p.indice}/5${peer}${p.coordina ? " · puede coordinar" : ""}</small></div>
       <div class="chips">${chips}</div>
       <div class="chips">${p.actividades.slice(0, 5).map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div>
       <p>${esc(p.descripcion.slice(0, 220))}${p.descripcion.length > 220 ? "…" : ""}</p>
+      ${p.ofrezco ? `<p class="of"><b>Ofrece:</b> ${esc(p.ofrezco)}</p>` : ""}${p.busco ? `<p class="of"><b>Busca:</b> ${esc(p.busco)}</p>` : ""}${links ? `<p class="of">${links}</p>` : ""}
       <div class="acciones"><button data-contactar="${esc(p.id)}">Contactar</button>
       ${p.c_email ? `<button class="sec" data-mail="${esc(p.id)}">Correo</button>` : ""}
       ${p.c_wa ? `<button class="sec" data-wa="${esc(p.id)}">WhatsApp</button>` : ""}
@@ -77,7 +84,7 @@
     if (t.dataset.rate) openRate(byId(t.dataset.rate));
   });
   function openContact(p) {
-    if (!CFG.contactEndpoint) { dlgBody.innerHTML = `<h3>Contactar a ${esc(p.nombre)}</h3><p>El formulario de contacto aún no está configurado en este sitio (ver <code>docs/PRIVACIDAD.md</code>).</p><button value="x">Cerrar</button>`; dlg.showModal(); return; }
+    if (DB.demo || !CFG.contactEndpoint) { dlgBody.innerHTML = `<h3>Contactar a ${esc(p.nombre)}</h3><p>${DB.demo ? "Esto es una demostración con perfiles ficticios; no se envían mensajes." : "El formulario de contacto aún no está configurado en este sitio (ver <code>docs/DESPLIEGUE.md</code>)."}</p><button value="x">Cerrar</button>`; dlg.showModal(); return; }
     dlgBody.innerHTML = `<h3>Contactar a ${esc(p.nombre)}</h3><p class="nota">Tu mensaje se reenvía sin mostrar el correo de la persona. Incluye tu correo para que pueda responderte.</p>
       <input name="de" type="email" placeholder="Tu correo" required style="width:100%;margin:.3rem 0"><input name="asunto" placeholder="Asunto" required style="width:100%;margin:.3rem 0">
       <textarea name="msg" placeholder="Cuéntale en qué podrían colaborar" required></textarea>
@@ -91,7 +98,7 @@
       if (!dlgBody.reportValidity()) return;
       try {
         const r = await fetch(CFG.contactEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ destinatario: p.id, de: f.get("de"), asunto: f.get("asunto"), mensaje: f.get("msg") }) });
-        $("#est").textContent = r.ok ? "✅ Mensaje enviado." : "No se pudo enviar. Intenta más tarde.";
+        $("#est").textContent = r.ok ? "✅ Mensaje enviado." : ((await r.json().catch(() => ({}))).error || "No se pudo enviar. Intenta más tarde.");
       } catch { $("#est").textContent = "Error de conexión."; }
     };
   }
@@ -108,13 +115,19 @@
   let mapa, capa;
   function drawMap(L) {
     capa.clearLayers();
-    const cnt = {}; L.forEach((p) => p.estados.forEach((e) => (cnt[e] = (cnt[e] || 0) + 1)));
-    Object.entries(cnt).forEach(([e, n]) => {
-      if (!GEO[e]) return;
-      const m = L_.circleMarker(GEO[e], { radius: 8 + Math.sqrt(n) * 3, color: "#2f6b3a", fillColor: "#e0a30b", fillOpacity: .75, weight: 2 }).addTo(capa);
-      m.bindTooltip(`${esc(e)}: ${n}`);
-      m.on("click", () => { $("#f-estado").value = e; show("buscar"); render(); });
-    });
+    const nivel = $("#map-nivel") ? $("#map-nivel").value : "estado";
+    const dot = (xy, n, lbl, color, onclick) => { const m = L_.circleMarker(xy, { radius: 6 + Math.sqrt(n) * 3, color: "#2f6b3a", fillColor: color, fillOpacity: .75, weight: 2 }).addTo(capa); m.bindTooltip(`${esc(lbl)}: ${n}`); m.on("click", onclick); };
+    if (nivel === "municipio") {
+      const pm = {}, pe = {};
+      L.forEach((p) => { if (p.municipio && MUNI[p.municipio]) (pm[p.municipio] = pm[p.municipio] || []).push(p); else p.estados.forEach((e) => (pe[e] = (pe[e] || 0) + 1)); });
+      Object.entries(pm).forEach(([c, a]) => dot([MUNI[c].lat, MUNI[c].lon], a.length, `${MUNI[c].n}, ${MUNI[c].e}`, "#e0a30b", () => { $("#f-estado").value = MUNI[c].e; $("#q").value = ""; show("buscar"); render(); }));
+      Object.entries(pe).forEach(([e, n]) => GEO[e] && dot(GEO[e], n, `${e} (sin municipio)`, "#bbb", () => { $("#f-estado").value = e; show("buscar"); render(); }));
+      const sin = Object.values(pe).reduce((a, b) => a + b, 0); $("#map-nota").textContent = `Municipio: ${Object.keys(pm).length} municipios con personas; en gris, quienes solo indicaron estado (${sin}).`;
+    } else {
+      const cnt = {}; L.forEach((p) => p.estados.forEach((e) => (cnt[e] = (cnt[e] || 0) + 1)));
+      Object.entries(cnt).forEach(([e, n]) => GEO[e] && dot(GEO[e], n, e, "#e0a30b", () => { $("#f-estado").value = e; show("buscar"); render(); }));
+      $("#map-nota").textContent = "Ubicación a nivel de estado, nunca domicilios. Haz clic en un punto para filtrar.";
+    }
   }
   const L_ = window.L;
   function initMap() {
@@ -150,6 +163,7 @@
       .on("tick", () => { ln.attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y).attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y); nd.attr("cx", (d) => d.x).attr("cy", (d) => d.y); });
     netBuilt = true;
   }
+  $("#map-nivel").addEventListener("input", () => mapa && drawMap(filtered()));
   ["#red-modo", "#red-color"].forEach((s) => $(s).addEventListener("input", drawNet));
 
   // ---------- panorama ----------
@@ -159,11 +173,29 @@
     $("#panorama").innerHTML = bars("Personas por tema", c((p) => p.temas.map((t) => DB.temas[t]))) + bars("Personas por red", c((p) => p.redes.map((r) => "Red " + r))) + bars("Personas por estado", c((p) => p.estados));
   }
 
+  // ---------- aprende ----------
+  let aprendeListo = false;
+  async function aprende() {
+    if (aprendeListo) return; aprendeListo = true;
+    const [c, ev] = await Promise.all([fetch("data/contenido.json").then((r) => r.json()), fetch("data/eventos.json").then((r) => r.json())]);
+    const cats = [...new Set(c.fichas.map((f) => f.categoria))];
+    $("#ap-cat").innerHTML = '<option value="">Todos los temas</option>' + cats.map((x) => `<option>${esc(x)}</option>`).join("");
+    const pintar = () => {
+      const pub = $("#ap-pub").value, cat = $("#ap-cat").value;
+      $("#ap-lista").innerHTML = c.fichas.filter((f) => (!pub || f.publico.includes(pub)) && (!cat || f.categoria === cat)).map((f) =>
+        `<article class="card ficha"><span class="chip">${esc(f.categoria)}</span><h3>${esc(f.titulo)}</h3><p><i>${esc(f.resumen)}</i></p><p>${esc(f.cuerpo)}</p>
+         <p class="of"><b>Fuentes:</b> ${f.fuentes.filter((x) => /^https:\/\//.test(x.url)).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.titulo)}</a>`).join("; ")}</p></article>`).join("");
+    };
+    ["#ap-pub", "#ap-cat"].forEach((x) => $(x).addEventListener("input", pintar)); pintar();
+    $("#ap-eventos").innerHTML = "<h3>Calendario</h3>" + ev.eventos.map((e) => `<div class="card"><b>${esc(e.titulo)}</b> · ${esc(e.fecha || e.recurrente || "")}<br>${esc(e.descripcion || "")} ${e.url && /^https:\/\//.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Más información</a>` : ""}</div>`).join("") + `<p class="nota">${esc(ev.nota)}</p>`;
+  }
+
   // ---------- pestañas ----------
   function show(t) {
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
     document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === "tab-" + t));
     $("#filtros").style.display = ["buscar", "mapa", "red"].includes(t) ? "flex" : "none";
+    if (t === "aprende") aprende();
     if (t === "mapa") { if (!mapa) initMap(); setTimeout(() => mapa.invalidateSize(), 50); }
     if (t === "red") drawNet();
     if (t === "datos") panorama();

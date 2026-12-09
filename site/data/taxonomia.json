@@ -1,0 +1,34 @@
+{
+ "temas": {
+  "1": "Abejas melíferas y apicultura",
+  "2": "Agricultura y polinizadores",
+  "3": "Comunicación, educación y concientización",
+  "4": "Conocimientos tradicionales",
+  "5": "Conocimiento, investigación e innovación",
+  "6": "Jardines y huertos para polinizadores",
+  "7": "Monitoreo de polinizadores",
+  "8": "Normatividad y regulación",
+  "9": "Polinizadores nativos",
+  "10": "Plaguicidas"
+ },
+ "redes": {
+  "1": "Conservación de hábitat y polinizadores nativos",
+  "2": "Agricultura y polinizadores",
+  "3": "Conocimiento, monitoreo participativo y difusión"
+ },
+ "actividades": [
+  "Jardines para polinizadores",
+  "Difusión y comunicación",
+  "Educación ambiental",
+  "Conservación o restauración de hábitat",
+  "Investigación científica",
+  "Apicultura",
+  "Monitoreo de polinizadores",
+  "Ciencia ciudadana",
+  "Agricultura o sistemas productivos",
+  "Uso y manejo de semillas nativas",
+  "Meliponicultura",
+  "Uso responsable o reducción de plaguicidas",
+  "Regulación o normatividad"
+ ]
+}

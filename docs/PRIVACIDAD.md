@@ -9,7 +9,10 @@
 4. **Control de la persona**: puede pedir acceso, rectificación, cancelación u oposición (ARCO) por la plantilla de issue o el correo del responsable.
 5. **Transparencia**: la fórmula del índice es pública; no hay perfilamiento oculto.
 
-## Flujo recomendado de consentimiento
+## Autoservicio (API)
+Cada persona recibe un enlace personal de un solo uso por persona (vence a 30 días) que abre una sesión de 2 horas en una cookie HttpOnly. Desde ahí decide qué se publica, sube su foto (se re-codifica y se eliminan metadatos/GPS) o elimina todo su perfil. Correo y teléfono se guardan cifrados con AES-256-GCM (clave `DATA_KEY`); los mensajes de contacto no se almacenan, solo un conteo diario para limitar abuso.
+
+## Flujo manual de consentimiento (solo sin API)
 1. Envía un correo (desde la cuenta oficial de la ENCUSP/institución) a cada persona con: qué se publicará, para qué, un enlace al aviso y un formulario con tres casillas: *publicar perfil*, *mostrar mi correo*, *mostrar mi WhatsApp*.
 2. Registra las respuestas en `data/private/consentimientos.csv` (columnas `publicar_perfil`, `mostrar_correo`, `mostrar_whatsapp`, `fecha_consentimiento`, `evidencia`).
 3. Ejecuta el script: solo se exportan perfiles con `publicar_perfil = si`.

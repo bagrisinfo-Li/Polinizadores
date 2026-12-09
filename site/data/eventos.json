@@ -1,0 +1,12 @@
+{
+ "nota": "Agrega eventos de las redes con un Pull Request: titulo, fecha (AAAA-MM-DD), lugar o enlace y organizador.",
+ "eventos": [
+  {
+   "id": "dia-abejas",
+   "recurrente": "cada 20 de mayo",
+   "titulo": "Día Mundial de las Abejas",
+   "descripcion": "Fecha ideal para actividades de difusión en escuelas, jardines y comunidades.",
+   "url": "https://www.un.org/es/events/beeday/"
+  }
+ ]
+}

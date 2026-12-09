@@ -9,7 +9,9 @@ Sitio abierto para que cualquier persona interesada pueda **encontrar a investig
 | Función | Estado |
 |---|---|
 | Búsqueda por texto, tema (10 temas ENCUSP), red (1–3), estado, actividad, disposición a coordinar | ✅ |
-| Mapa por estado (nunca domicilios) | ✅ |
+| Mapa por estado y por municipio (INEGI; nunca domicilios) | ✅ |
+| Enlace personal por correo para que cada integrante complete su perfil, suba foto y decida qué publicar | ✅ (`api/`, `site/perfil.html`) |
+| Sección "Aprende": fichas con fuentes y calendario para integrantes y ciudadanía | ✅ (`site/data/contenido.json`) |
 | Grafo de interacciones (afinidad, misma institución, mismo estado) | ✅ |
 | Índice de colaboración de 0 a 5 estrellas, con fórmula pública | ✅ ([docs/PUNTAJES.md](docs/PUNTAJES.md)) |
 | Contacto por formulario con reenvío (sin exponer correos) | ✅ requiere configurar endpoint |
@@ -40,12 +42,14 @@ python scripts/build_directory.py RUTA/Directorio_Redes.xlsx   # vuelve a ejecut
 cd site && python -m http.server 8000     # http://localhost:8000
 ```
 
-Despliegue: activa **Settings → Pages → Source: GitHub Actions**; el flujo `.github/workflows/pages.yml` publica la carpeta `site/`.
+Despliegue en tu propio servidor (nginx + contenedor de la API): [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md). La versión de solo demostración puede publicarse en GitHub Pages (`.github/workflows/pages.yml`), pero **sin** perfiles con enlace personal, porque eso requiere la API.
 
 ## Estructura
 
 ```
 site/        sitio estático (HTML/JS, sin build; Leaflet y D3 incluidos en vendor/)
+api/         API Node 24 (Fastify + SQLite integrado + sharp): perfiles, fotos, contacto con reenvío
+deploy/      docker-compose, nginx, script de despliegue
 scripts/     ETL: xlsx -> JSON normalizado, con filtro de consentimiento
 supabase/    esquema opcional (calificaciones, solicitudes de contacto) con RLS
 docs/        privacidad, puntajes, hoja de ruta

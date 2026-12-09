@@ -132,6 +132,8 @@ def load_demo():
             "Monitoreo de polinizadores","Ciencia ciudadana","Meliponicultura",
             "Uso y manejo de semillas nativas","Uso responsable o reducción de plaguicidas","Regulación o normatividad"]
     out = []
+    try: mun = json.loads((ROOT / "site" / "data" / "municipios.json").read_text(encoding="utf-8"))
+    except FileNotFoundError: mun = {}
     for i in range(60):
         out.append(dict(email=f"demo{i}@example.org", nombre=f"{random.choice(nombres)} {random.choice(apell)} {i+1} (DEMO)",
             institucion=random.choice(insts), estados=random.sample(ESTADOS, random.choice([1,1,2])),
@@ -140,6 +142,8 @@ def load_demo():
             actividades=sorted(random.sample(acts, random.randint(2,5))),
             descripcion="Perfil ficticio generado para probar el sitio. No corresponde a ninguna persona real.",
             sinergias=[], coordina=random.random() < .25, telefono="5500000000"))
+        e0 = out[-1]["estados"][0]
+        if mun.get(e0) and random.random() < .6: out[-1]["municipio"] = random.choice(mun[e0])[0]
     return out
 
 def pid(email, salt):
@@ -184,6 +188,7 @@ def main():
         rec = dict(id=pid(p["email"], salt), nombre=p["nombre"], institucion=p["institucion"], estados=p["estados"],
                    redes=p["redes"], temas=p["temas"], actividades=p["actividades"], descripcion=p["descripcion"],
                    coordina=p["coordina"], indice=indice(p))
+        if p.get("municipio"): rec["municipio"] = p["municipio"]
         # Contacto directo solo con opt-in explicito, ofuscado (anti-rastreo basico, NO es cifrado)
         if c.get("mostrar_correo"): rec["c_email"] = __import__("base64").b64encode(p["email"].encode()).decode()
         if c.get("mostrar_whatsapp") and len(p["telefono"]) == 10:

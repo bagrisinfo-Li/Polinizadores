@@ -1,0 +1,173 @@
+{
+ "actualizado": "2026-12",
+ "nota": "Contenido con fuentes. Para proponer nuevas fichas abre un Pull Request editando este archivo (ver CONTRIBUTING.md).",
+ "fichas": [
+  {
+   "id": "que-es",
+   "categoria": "Lo básico",
+   "publico": [
+    "ciudadania",
+    "redes"
+   ],
+   "titulo": "¿Qué es un polinizador?",
+   "resumen": "No son solo las abejas.",
+   "cuerpo": "Los polinizadores son animales que se alimentan del néctar o del polen de las flores y, al moverse de flor en flor, permiten que las plantas se reproduzcan. Incluyen abejas de muchas especies, abejorros, mariposas, polillas, escarabajos, colibríes y murciélagos. En México destacan las abejas sin aguijón (meliponinos), que viven en bosques y selvas y tienen un valor cultural muy importante para pueblos como el maya.",
+   "fuentes": [
+    {
+     "titulo": "Guía de polinizadores (SEMARNAT-SEP, 2022)",
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/735146/Guia-Polinizadores-web.pdf"
+    }
+   ]
+  },
+  {
+   "id": "comida",
+   "categoria": "Datos que sorprenden",
+   "publico": [
+    "ciudadania",
+    "redes"
+   ],
+   "titulo": "Polinizadores y lo que comes",
+   "resumen": "Buena parte de tus alimentos depende de ellos.",
+   "cuerpo": "A nivel mundial, más del 75% de los principales cultivos alimentarios dependen en alguna medida de la polinización animal, y los cultivos que dependen de polinizadores representan hasta 35% de la producción agrícola mundial. En México, de 316 plantas cultivadas, 236 son comestibles y 171 producen frutos o semillas que consumimos; cerca de 85% de estas últimas (145 especies) depende de polinizadores.",
+   "fuentes": [
+    {
+     "titulo": "IPBES: evaluación temática sobre polinizadores (resumen para responsables de políticas)",
+     "url": "https://files.ipbes.net/ipbes-web-prod-public-files/downloads/pdf/ipbes_4_19_annex_ii_spm_pollination_es.pdf"
+    },
+    {
+     "titulo": "Guía de polinizadores (SEMARNAT-SEP, 2022)",
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/735146/Guia-Polinizadores-web.pdf"
+    }
+   ]
+  },
+  {
+   "id": "sin-aguijon",
+   "categoria": "Cultura y tradición",
+   "publico": [
+    "ciudadania",
+    "redes"
+   ],
+   "titulo": "Abejas nativas sin aguijón",
+   "resumen": "Un patrimonio biocultural de México.",
+   "cuerpo": "México cuenta con unas 46 especies de abejas sin aguijón, de alrededor de 500 en el mundo. Hoy se manejan entre 14 y 16 de ellas en distintas regiones del país; forman parte de la riqueza biocultural de pueblos indígenas y comunidades campesinas, que las cuidan y aprovechan desde hace generaciones.",
+   "fuentes": [
+    {
+     "titulo": "Guía de polinizadores (SEMARNAT-SEP, 2022)",
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/735146/Guia-Polinizadores-web.pdf"
+    },
+    {
+     "titulo": "México ante la Iniciativa Internacional de Polinizadores (CBD, 2025)",
+     "url": "https://www.cbd.int/sites/default/files/2025-10/IPI25-Mexico.pdf"
+    }
+   ]
+  },
+  {
+   "id": "amenazas",
+   "categoria": "Lo básico",
+   "publico": [
+    "ciudadania",
+    "redes"
+   ],
+   "titulo": "¿Qué amenaza a los polinizadores?",
+   "resumen": "Cinco presiones principales.",
+   "cuerpo": "Las amenazas más señaladas son la pérdida de ecosistemas y hábitats naturales, la introducción de especies exóticas e invasoras, la deforestación, el uso excesivo de insecticidas y herbicidas en la agricultura, y el cambio climático, que favorece enfermedades asociadas al aumento de la temperatura.",
+   "fuentes": [
+    {
+     "titulo": "Guía de polinizadores (SEMARNAT-SEP, 2022)",
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/735146/Guia-Polinizadores-web.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ayudar",
+   "categoria": "Para tu casa o escuela",
+   "publico": [
+    "ciudadania"
+   ],
+   "titulo": "Cómo ayudar desde casa, la escuela o la comunidad",
+   "resumen": "Acciones sencillas que sí cuentan.",
+   "cuerpo": "Instala un jardín de polinizadores con plantas nativas de tu región, en maceta si no tienes espacio. Evita insecticidas y herbicidas y busca alternativas agroecológicas. Coloca un bebedero poco profundo, protegido del sol y con piedras o palitos para que los insectos no se ahoguen. Aprende qué polinizadores viven cerca de ti y comparte lo que aprendes. Compra miel y productos de apicultores locales. Para saber qué plantas nativas conviene sembrar donde vives, busca a una persona de tu estado en el directorio.",
+   "fuentes": [
+    {
+     "titulo": "Guía de polinizadores (SEMARNAT-SEP, 2022)",
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/735146/Guia-Polinizadores-web.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ciencia-ciudadana",
+   "categoria": "Participa",
+   "publico": [
+    "ciudadania",
+    "redes"
+   ],
+   "titulo": "Ciencia ciudadana: fotografía y registra",
+   "resumen": "Tu celular puede aportar datos útiles.",
+   "cuerpo": "NaturaLista es la plataforma mexicana de ciencia ciudadana de la CONABIO, adaptada de iNaturalist. Cualquier persona con un celular puede subir fotografías (observaciones) de plantas, hongos y animales, incluidos los polinizadores, y especialistas ayudan a identificar las especies. Esos registros sirven para conocer qué especies hay en tu ciudad o municipio y apoyan su estudio y protección.",
+   "fuentes": [
+    {
+     "titulo": "NaturaLista (CONABIO), ciencia ciudadana",
+     "url": "https://www.naturalista.mx"
+    }
+   ]
+  },
+  {
+   "id": "encusp",
+   "categoria": "Políticas y redes",
+   "publico": [
+    "redes",
+    "ciudadania"
+   ],
+   "titulo": "La ENCUSP y las Redes por los Polinizadores",
+   "resumen": "El marco nacional de este directorio.",
+   "cuerpo": "La Estrategia Nacional para la Conservación y Uso Sustentable de los Polinizadores (ENCUSP) se publicó en 2021. Es un instrumento rector para que gobiernos federal, estatal y local, junto con academia, centros de investigación, sociedad civil, productores y apicultores, contribuyan al desarrollo sustentable y la seguridad alimentaria del país. Este directorio apoya a las tres Redes por los Polinizadores: Red 1, conservación de hábitat y polinizadores nativos; Red 2, agricultura y polinizadores; Red 3, conocimiento, monitoreo participativo y difusión.",
+   "fuentes": [
+    {
+     "titulo": "Estrategia Nacional para la Conservación y Uso Sustentable de los Polinizadores, ENCUSP (DOF/SADER, 2021)",
+     "url": "https://dof.gob.mx/2021/AGRICULTURA/EstrategiaPolinizadores.pdf"
+    },
+    {
+     "titulo": "ENCUSP en la base de legislación de PNUMA (LEAP)",
+     "url": "https://leap.unep.org/en/countries/mx/national-legislation/estrategia-nacional-para-la-conservacion-y-uso-sustentable-de-los"
+    }
+   ]
+  },
+  {
+   "id": "dia-abejas",
+   "categoria": "Calendario",
+   "publico": [
+    "ciudadania",
+    "redes"
+   ],
+   "titulo": "20 de mayo: Día Mundial de las Abejas",
+   "resumen": "Una fecha para organizar actividades.",
+   "cuerpo": "Las Naciones Unidas proclamaron en 2017 el 20 de mayo como Día Mundial de las Abejas, a propuesta de Eslovenia, y se celebra desde 2018. La fecha coincide con el nacimiento de Anton Janša, pionero de la apicultura moderna. Es una buena ocasión para talleres, jardines, charlas y actividades escolares.",
+   "fuentes": [
+    {
+     "titulo": "ONU: Día Mundial de las Abejas",
+     "url": "https://www.un.org/es/events/beeday/"
+    },
+    {
+     "titulo": "FAO: Día Mundial de las Abejas",
+     "url": "https://www.fao.org/world-bee-day/es/"
+    }
+   ]
+  },
+  {
+   "id": "norteamerica",
+   "categoria": "Políticas y redes",
+   "publico": [
+    "redes"
+   ],
+   "titulo": "Cooperación en América del Norte",
+   "resumen": "Un proyecto trinacional sobre polinizadores.",
+   "cuerpo": "La Comisión para la Cooperación Ambiental (CCA) desarrolló el proyecto \"Impulso a la conservación de los polinizadores en América del Norte\" (2022-2023), que contempló talleres, conciencia sobre abejas nativas y acciones de ciencia ciudadana y participación comunitaria.",
+   "fuentes": [
+    {
+     "titulo": "CCA: Impulso a la conservación de los polinizadores en América del Norte",
+     "url": "https://www.cec.org/files/documents/planes_operativos/advancing-pollinator-conservation-throughout-north-america-es.pdf"
+    }
+   ]
+  }
+ ]
+}

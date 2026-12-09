@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Mi perfil · Directorio de Polinizadores</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ form.perfil{display:grid;gap:1rem;max-width:760px}fieldset{border:1px solid #d8d4c2;border-radius:10px;background:#fff;padding:.8rem 1rem}
+ legend{font-weight:600;padding:0 .4rem}label.b{display:block;margin:.5rem 0 .15rem;font-weight:500}input[type=text],input[type=url],input[type=tel],textarea,select{width:100%}
+ textarea{min-height:90px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+ .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.2rem .8rem}.checks label{font-size:.92rem}
+ #foto-prev{width:140px;height:140px;border-radius:50%;object-fit:cover;background:#eee;border:3px solid var(--verde)}
+ .aviso{background:#fff7dc;border:1px solid #e6cf7a;border-radius:8px;padding:.7rem .9rem;font-size:.92rem}.ok{color:#1d6b2b}.err{color:#a11}
+ .acciones button.peligro{background:#fff;color:#a11;border-color:#a11}.contador{font-size:.8rem;color:var(--gris);text-align:right}
+</style>
+</head>
+<body>
+<header><h1>🐝 Mi perfil en el Directorio de Polinizadores</h1><p>Tú decides qué se publica. Nada aparece en el directorio hasta que lo autorices.</p></header>
+<main>
+ <div id="pedir" hidden>
+   <p id="msg-error" class="err"></p>
+   <p>Tu enlace personal venció o no es válido. Escribe tu correo y te enviaremos uno nuevo.</p>
+   <form id="f-enlace"><input type="email" id="correo" placeholder="tu correo" required> <button>Enviarme un enlace</button></form>
+   <p id="est-enlace"></p>
+ </div>
+ <form id="perfil" class="perfil" hidden autocomplete="off">
+  <fieldset><legend>Fotografía</legend>
+   <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+    <img id="foto-prev" alt="Tu fotografía" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23eee'/%3E%3C/svg%3E">
+    <div><input type="file" id="foto" accept="image/jpeg,image/png,image/webp"><br><small>JPG, PNG o WebP, hasta 3 MB. Se recorta en cuadro y se elimina la ubicación (GPS) y otros metadatos de la imagen.</small><br>
+    <button type="button" id="foto-borrar" class="sec">Quitar foto</button> <span id="foto-est"></span></div></div>
+  </fieldset>
+
+  <fieldset><legend>Quién eres</legend>
+   <label class="b" for="nombre">Nombre</label><input type="text" id="nombre" maxlength="120" required>
+   <label class="b" for="institucion">Institución u organización</label><input type="text" id="institucion" maxlength="160">
+   <label class="b" for="descripcion">Sobre tu trabajo con polinizadores</label><textarea id="descripcion" maxlength="700" placeholder="Qué haces, con qué especies o sistemas, desde cuándo…"></textarea><div class="contador" id="c-desc"></div>
+  </fieldset>
+
+  <fieldset><legend>Dónde trabajas (solo estado y municipio, nunca domicilio)</legend>
+   <div class="checks" id="estados"></div>
+   <label class="b" for="municipio">Municipio principal (opcional)</label><select id="municipio"><option value="">—</option></select>
+  </fieldset>
+
+  <fieldset><legend>Temas y actividades</legend>
+   <p class="nota">Redes de la ENCUSP en las que participas</p><div class="checks" id="redes"></div>
+   <p class="nota">Temas</p><div class="checks" id="temas"></div>
+   <p class="nota">Actividades</p><div class="checks" id="actividades"></div>
+   <label><input type="checkbox" id="coordina"> Me interesa coordinar o co-coordinar una red</label>
+  </fieldset>
+
+  <fieldset><legend>Para colaborar</legend>
+   <label class="b" for="ofrezco">Lo que puedo ofrecer (asesoría, datos, formación, espacios…)</label><textarea id="ofrezco" maxlength="300"></textarea>
+   <label class="b" for="busco">Lo que busco (colaboradores, datos, financiamiento, aprender…)</label><textarea id="busco" maxlength="300"></textarea>
+   <div class="grid2">
+    <div><label class="b" for="orcid">ORCID (0000-0000-0000-0000)</label><input type="text" id="orcid" maxlength="19"></div>
+    <div><label class="b" for="web">Sitio web (https://…)</label><input type="url" id="web"></div>
+    <div><label class="b" for="linkedin">LinkedIn (https://…)</label><input type="url" id="linkedin"></div>
+    <div><label class="b" for="instagram">Instagram (https://…)</label><input type="url" id="instagram"></div>
+   </div>
+  </fieldset>
+
+  <fieldset><legend>Contacto y privacidad</legend>
+   <div class="aviso">Por defecto, quien quiera escribirte lo hace por un formulario que te reenvía el mensaje <b>sin mostrar tu correo</b>. Tu correo y teléfono están cifrados y nunca se publican a menos que lo autorices abajo.</div>
+   <label class="b"><input type="checkbox" id="publicar"> <b>Autorizo publicar mi perfil</b> (nombre, institución, estados, temas, actividades, descripción, foto y enlaces que llené) en el directorio público.</label>
+   <label class="b"><input type="checkbox" id="mostrar_correo"> Mostrar mi correo para que me escriban directamente</label>
+   <label class="b"><input type="checkbox" id="mostrar_whatsapp"> Mostrar un botón de WhatsApp</label>
+   <label class="b" for="telefono">Teléfono de WhatsApp (10 dígitos; solo se usa si activas el botón)</label><input type="tel" id="telefono" placeholder="55 1234 5678" maxlength="16">
+   <p class="nota">Puedes cambiar o retirar esta autorización en cualquier momento con tu enlace personal. Ver <code>docs/PRIVACIDAD.md</code>.</p>
+  </fieldset>
+
+  <div class="acciones"><button type="submit">Guardar</button><span id="guardar-est" role="status"></span></div>
+  <div class="acciones"><button type="button" id="salir" class="sec">Cerrar sesión</button><button type="button" id="borrar" class="peligro">Eliminar mi perfil y mis datos</button></div>
+ </form>
+</main>
+<script src="perfil.js"></script>
+</body>
+</html>
