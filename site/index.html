@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' https:">
+<meta name="referrer" content="no-referrer">
+<title>Directorio de Investigadores de Polinizadores de México</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🐝 Directorio de polinizadores de México</h1>
+  <p id="sub">Encuentra personas por tema y ubicación, conecta y colabora.</p>
+  <div id="aviso-demo" hidden>⚠️ Estás viendo <b>datos ficticios de demostración</b>. Ninguna persona es real.</div>
+  <nav>
+    <button data-tab="buscar" class="on">Buscar</button>
+    <button data-tab="mapa">Mapa</button>
+    <button data-tab="red">Red de colaboración</button>
+    <button data-tab="datos">Panorama</button>
+    <button data-tab="privacidad">Privacidad</button>
+  </nav>
+</header>
+<main>
+  <section id="filtros">
+    <input id="q" type="search" placeholder="Buscar por nombre, institución o palabra clave…" aria-label="Buscar">
+    <select id="f-tema"><option value="">Todos los temas</option></select>
+    <select id="f-red"><option value="">Todas las redes</option></select>
+    <select id="f-estado"><option value="">Todos los estados</option></select>
+    <select id="f-act"><option value="">Todas las actividades</option></select>
+    <label><input type="checkbox" id="f-coord"> Dispuesto/a a coordinar</label>
+    <label>Índice ≥ <select id="f-idx"><option value="0">cualquiera</option><option>2</option><option>3</option><option>4</option></select></label>
+    <button id="limpiar">Limpiar</button>
+    <span id="conteo"></span>
+  </section>
+
+  <section id="tab-buscar" class="tab on"><div id="lista"></div></section>
+  <section id="tab-mapa" class="tab"><div id="mapa"></div><p class="nota">Ubicación a nivel de <b>estado</b>, nunca domicilios. Haz clic en un estado para filtrar.</p></section>
+  <section id="tab-red" class="tab">
+    <div class="ctl">
+      <label>Conectar por:
+        <select id="red-modo"><option value="afinidad">Afinidad (temas y actividades)</option><option value="inst">Misma institución</option><option value="estado">Mismo estado</option></select></label>
+      <label>Color: <select id="red-color"><option value="red">Red ENCUSP</option><option value="estado">Estado</option></select></label>
+    </div>
+    <svg id="grafo" role="img" aria-label="Mapa de interacciones y redes"></svg>
+    <p class="nota">Las líneas indican afinidad potencial (comparten temas/actividades), no colaboraciones confirmadas. El tamaño es el índice de colaboración.</p>
+  </section>
+  <section id="tab-datos" class="tab"><div id="panorama"></div></section>
+  <section id="tab-privacidad" class="tab prose">
+    <h2>Privacidad y datos personales</h2>
+    <ul>
+      <li>Solo aparecen personas que <b>dieron su consentimiento</b> expreso para publicar su perfil profesional.</li>
+      <li>Nunca se publican domicilios; la ubicación es por estado.</li>
+      <li>El correo y el teléfono <b>no se muestran</b> salvo que la persona lo haya autorizado. Por defecto, el contacto se hace con un formulario que reenvía tu mensaje sin revelar su correo.</li>
+      <li>Puedes pedir la <b>corrección o eliminación</b> de tu perfil en cualquier momento (derechos ARCO).</li>
+      <li>Consulta el aviso completo en el repositorio: <code>docs/PRIVACIDAD.md</code>.</li>
+    </ul>
+  </section>
+</main>
+<dialog id="dlg"><form method="dialog" id="dlg-body"></form></dialog>
+<footer>Proyecto abierto · código bajo licencia MIT · <a href="https://github.com/" id="repo-link">Repositorio</a></footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

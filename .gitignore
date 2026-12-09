@@ -1,0 +1,10 @@
+# DATOS PERSONALES: nunca se suben
+data/private/
+*.xlsx
+*.xls
+*.csv
+!data/ejemplo/*.csv
+.env
+.env.*
+node_modules/
+__pycache__/

@@ -1,0 +1,11 @@
+name: Guardia de privacidad
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bloquear datos personales
+        run: |
+          if git ls-files | grep -E '^data/private/|\.xlsx?$'; then echo "Archivos privados versionados"; exit 1; fi
+          if grep -rEn '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' site/data site/*.html docs README.md 2>/dev/null | grep -vE 'example\.(org|com)|@(types|vite)'; then echo "Se detecto un correo en archivos publicos"; exit 1; fi
