@@ -1,4 +1,4 @@
-# 🐝 Directorio de Investigadores de Polinizadores de México
+# 🐝 Red de Polinizadores de México
 
 Sitio abierto para que cualquier persona interesada pueda **encontrar a investigadores y actores clave en polinizadores** por tema, red, estado o actividad, **conectar** con ellos y **visualizar las redes de colaboración**. Nace del *Directorio de las Redes por los Polinizadores* de la ENCUSP.
 

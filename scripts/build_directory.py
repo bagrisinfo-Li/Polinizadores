@@ -135,16 +135,23 @@ def load_demo():
     try: mun = json.loads((ROOT / "site" / "data" / "municipios.json").read_text(encoding="utf-8"))
     except FileNotFoundError: mun = {}
     for i in range(60):
+        tx = json.loads((ROOT / "site" / "data" / "taxonomia.json").read_text(encoding="utf-8"))
         out.append(dict(email=f"demo{i}@example.org", nombre=f"{random.choice(nombres)} {random.choice(apell)} {i+1} (DEMO)",
             institucion=random.choice(insts), estados=random.sample(ESTADOS, random.choice([1,1,2])),
             redes=sorted(random.sample([1,2,3], random.choice([1,2,3]))),
             temas=sorted(random.sample(list(TEMAS), random.randint(1,4))),
             actividades=sorted(random.sample(acts, random.randint(2,5))),
             descripcion="Perfil ficticio generado para probar el sitio. No corresponde a ninguna persona real.",
-            sinergias=[], coordina=random.random() < .25, telefono="5500000000"))
+            sinergias=[], coordina=random.random() < .25, telefono="5500000000",
+            tipo_actor=random.choice(tx["tipos_actor"]), sector=random.choice(tx["sectores"]),
+            polinizadores=random.sample(tx["polinizadores"], random.randint(1,3)), participacion=random.sample(tx["participacion"], random.randint(1,3)),
+            ofrezco=random.choice(["Capacitación y talleres","Identificación de especies","Asesoría técnica","Sitios para monitoreo",""]),
+            busco=random.choice(["Aliados para un proyecto de monitoreo","Capacitación sobre abejas nativas","Financiamiento","Colaboración con comunidades",""])))
         e0 = out[-1]["estados"][0]
         if mun.get(e0) and random.random() < .6: out[-1]["municipio"] = random.choice(mun[e0])[0]
     return out
+
+TAX = json.loads((ROOT / "site" / "data" / "taxonomia.json").read_text(encoding="utf-8"))
 
 def pid(email, salt):
     return hashlib.sha256((salt + email).encode()).hexdigest()[:10]
@@ -189,13 +196,17 @@ def main():
                    redes=p["redes"], temas=p["temas"], actividades=p["actividades"], descripcion=p["descripcion"],
                    coordina=p["coordina"], indice=indice(p))
         if p.get("municipio"): rec["municipio"] = p["municipio"]
+        if a.demo and int(hashlib.sha256(p["email"].encode()).hexdigest(), 16) % 10 < 7:   # ~70% con foto ilustrada ficticia
+            rec["foto"] = f"demo/fotos/a{int(hashlib.sha256(p['email'].encode()).hexdigest(), 16) % 12 + 1}.webp"
+        for k in ("tipo_actor", "sector", "polinizadores", "participacion", "ofrezco", "busco"):
+            if p.get(k): rec[k] = p[k]
         # Contacto directo solo con opt-in explicito, ofuscado (anti-rastreo basico, NO es cifrado)
         if c.get("mostrar_correo"): rec["c_email"] = __import__("base64").b64encode(p["email"].encode()).decode()
         if c.get("mostrar_whatsapp") and len(p["telefono"]) == 10:
             rec["c_wa"] = __import__("base64").b64encode(("52" + p["telefono"]).encode()).decode()
         pub.append(rec)
     PUB.parent.mkdir(parents=True, exist_ok=True)
-    PUB.write_text(json.dumps(dict(demo=a.demo, temas=TEMAS, redes=REDES, personas=pub), ensure_ascii=False), encoding="utf-8")
+    PUB.write_text(json.dumps(dict(demo=a.demo, temas=TEMAS, redes=REDES, tax={k: TAX[k] for k in ('tipos_actor','sectores','polinizadores','participacion')}, personas=pub), ensure_ascii=False), encoding="utf-8")
     print(f"Personas procesadas: {len(people)} | publicadas (con consentimiento): {len(pub)} -> {PUB}")
     if not a.demo: print("Datos completos (privados):", PRIV / "personas_completo.json")
 

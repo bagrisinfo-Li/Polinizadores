@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Publicar actividades · Directorio de Polinizadores</title>
+<title>Publicar actividades · Red de Polinizadores de México</title>
 <link rel="stylesheet" href="style.css">
 <style>
  fieldset{border:1px solid #d8d4c2;border-radius:10px;background:#fff;padding:.8rem 1rem;margin-bottom:1rem;max-width:760px}
@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-<header><h1>🐝 Publicar actividades, imágenes y enlaces</h1><p>Lo que publiques aparecerá en las pestañas Actividades y Galería del directorio.</p></header>
+<header><h1>🐝 Compartir con la red: actividades, imágenes y enlaces</h1><p>Lo que publiques aparecerá en las secciones Agenda y Conocimiento de la red.</p></header>
 <main>
  <div id="demo" class="aviso" hidden><b>Esta es una demostración.</b> La publicación solo funciona en el sitio oficial, con tu enlace personal recibido por correo.</div>
  <div id="sinsesion" class="aviso" hidden>Tu enlace personal venció o no es válido. Pide uno nuevo desde <a href="perfil.html">tu perfil</a>.</div>
@@ -28,14 +28,15 @@
   <fieldset><legend>Nueva actividad o evento</legend>
    <form id="f-ev">
     <label class="b" for="ev-titulo">Título</label><input type="text" id="ev-titulo" maxlength="120" required>
-    <div class="grid2"><div><label class="b" for="ev-tipo">Tipo</label><select id="ev-tipo"><option>taller</option><option>curso</option><option>congreso</option><option>jornada</option><option>monitoreo</option><option>charla</option><option>otro</option></select></div>
+    <div class="grid2"><div><label class="b" for="ev-tipo">Tipo</label><select id="ev-tipo"><option value="congreso">Evento: congreso o encuentro</option><option value="charla">Evento: charla o seminario</option><option value="jornada">Evento: jornada</option><option value="curso">Capacitación: curso</option><option value="taller">Capacitación: taller</option><option value="convocatoria">Convocatoria (becas, financiamiento)</option><option value="voluntariado">Voluntariado</option><option value="monitoreo">Voluntariado: monitoreo</option><option value="oportunidad">Oportunidad (empleo, prácticas)</option><option value="reunion">Reunión o mesa de trabajo</option><option value="otro">Otro</option></select></div>
     <div><label class="b" for="ev-mod">Modalidad</label><select id="ev-mod"><option>presencial</option><option>virtual</option><option>mixta</option></select></div>
     <div><label class="b" for="ev-ini">Fecha de inicio</label><input type="date" id="ev-ini" required></div>
     <div><label class="b" for="ev-fin">Fecha de fin (opcional)</label><input type="date" id="ev-fin"></div>
     <div><label class="b" for="ev-estado">Estado</label><select id="ev-estado"><option value="">Sin estado / en línea</option></select></div>
     <div><label class="b" for="ev-lugar">Lugar</label><input type="text" id="ev-lugar" maxlength="120"></div></div>
+    <div class="grid2"><div><label class="b" for="ev-publico">Público objetivo</label><input type="text" id="ev-publico" maxlength="100" placeholder="Ej. productores, docentes, público en general"></div><div><label class="b" for="ev-costo">Costo (si aplica)</label><input type="text" id="ev-costo" maxlength="60" placeholder="Sin costo"></div></div>
     <label class="b" for="ev-desc">Descripción</label><textarea id="ev-desc" maxlength="600"></textarea>
-    <label class="b" for="ev-url">Enlace con más información (https://)</label><input type="url" id="ev-url">
+    <label class="b" for="ev-url">Enlace de información o registro (https://)</label><input type="url" id="ev-url">
     <p><button>Publicar actividad</button></p>
    </form>
   </fieldset>
@@ -56,7 +57,7 @@
    </form>
   </fieldset>
   <fieldset><legend>Lo que has enviado</legend><div id="mis"></div></fieldset>
-  <p><a href="perfil.html">← Volver a mi perfil</a> · <a href="index.html">Ir al directorio</a></p>
+  <p><a href="perfil.html">← Volver a mi perfil</a> · <a href="index.html">Ir a la red</a></p>
  </div>
 </main>
 <script src="publicar.js"></script>

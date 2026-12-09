@@ -18,16 +18,21 @@
   const fill = (sel, items, fmt = (x) => x) => items.forEach((x) => sel.append(new Option(fmt(x), x)));
   fill($("#f-tema"), Object.keys(DB.temas), (k) => `${k}. ${DB.temas[k]}`);
   fill($("#f-red"), Object.keys(DB.redes), (k) => `Red ${k}: ${DB.redes[k]}`);
-  fill($("#f-estado"), [...new Set(P.flatMap((p) => p.estados))].sort());
+  fill($("#f-estado"), [...new Set([...Object.keys(GEO), ...P.flatMap((p) => p.estados)])].sort());
   fill($("#f-act"), [...new Set(P.flatMap((p) => p.actividades))].sort());
+  const TAX = DB.tax || {};
+  fill($("#f-actor"), TAX.tipos_actor || []); fill($("#f-sector"), TAX.sectores || []); fill($("#f-poliz"), TAX.polinizadores || []); fill($("#f-part"), TAX.participacion || []);
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  let TAB = "buscar";   // tema y "coordinar" solo filtran en Buscar; en Mapa y Red se ignoran
-  const F = () => { const b = TAB === "buscar"; return { q: norm($("#q").value.trim()), tema: b ? $("#f-tema").value : "", red: $("#f-red").value, estado: $("#f-estado").value, act: $("#f-act").value, coord: b && $("#f-coord").checked, idx: +$("#f-idx").value }; };
+  let TAB = "inicio";   // tema, coordinar, ofrece y busca solo filtran en Comunidad; en Mapa y Conexiones se ignoran
+  const F = () => { const b = TAB === "comunidad"; return { q: norm($("#q").value.trim()), tema: b ? $("#f-tema").value : "", red: $("#f-red").value, estado: $("#f-estado").value, act: $("#f-act").value, coord: b && $("#f-coord").checked, idx: +$("#f-idx").value,
+    actor: $("#f-actor").value, sector: $("#f-sector").value, poliz: $("#f-poliz").value, part: $("#f-part").value, ofrece: b ? norm($("#f-ofrece").value.trim()) : "", busca: b ? norm($("#f-busca").value.trim()) : "" }; };
   const match = (p, f) =>
     (!f.q || norm([p.nombre, p.institucion, p.descripcion, p.actividades.join(" "), p.temas.map((t) => DB.temas[t]).join(" ")].join(" ")).includes(f.q)) &&
     (!f.tema || p.temas.includes(+f.tema)) && (!f.red || p.redes.includes(+f.red)) &&
     (!f.estado || p.estados.includes(f.estado)) && (!f.act || p.actividades.includes(f.act)) &&
-    (!f.coord || p.coordina) && p.indice >= f.idx;
+    (!f.coord || p.coordina) && p.indice >= f.idx &&
+    (!f.actor || p.tipo_actor === f.actor) && (!f.sector || p.sector === f.sector) && (!f.poliz || (p.polinizadores || []).includes(f.poliz)) && (!f.part || (p.participacion || []).includes(f.part)) &&
+    (!f.ofrece || norm(p.ofrezco || "").includes(f.ofrece)) && (!f.busca || norm(p.busco || "").includes(f.busca));
   const filtered = () => { const f = F(); return P.filter((p) => match(p, f)); };
 
   // ---------- estrellas ----------
@@ -46,8 +51,9 @@
   function card(p) {
     const r = ratings[p.id];
     const peer = r ? ` · pares: ${(+r.promedio).toFixed(1)}★ (${r.n})` : "";
-    const chips = p.redes.map((x) => `<span class="chip red">Red ${x}</span>`).join("") +
-      p.temas.map((t) => `<span class="chip">${esc(DB.temas[t])}</span>`).join("");
+    const chips = (p.tipo_actor ? `<span class="chip actor">${esc(p.tipo_actor)}</span>` : "") + (p.sector ? `<span class="chip sector">${esc(p.sector)}</span>` : "") +
+      (p.polinizadores || []).map((x) => `<span class="chip poliz">${esc(x)}</span>`).join("") +
+      p.redes.map((x) => `<span class="chip red">Red ${x}</span>`).join("") + p.temas.map((t) => `<span class="chip">${esc(DB.temas[t])}</span>`).join("");
     const ln = p.enlaces || {}, links = [ln.orcid && ["ORCID", "https://orcid.org/" + ln.orcid], ln.web && ["Sitio", ln.web], ln.linkedin && ["LinkedIn", ln.linkedin], ln.instagram && ["Instagram", ln.instagram]].filter(Boolean)
       .filter(([, u]) => /^https:\/\//.test(u)).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${t}</a>`).join(" · ");
     const mun = muniNombre(p);
@@ -56,8 +62,8 @@
       <div class="chips">${chips}</div>
       <div class="chips">${p.actividades.slice(0, 5).map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div>
       <p>${esc(p.descripcion.slice(0, 220))}${p.descripcion.length > 220 ? "…" : ""}</p>
-      ${p.ofrezco ? `<p class="of"><b>Ofrece:</b> ${esc(p.ofrezco)}</p>` : ""}${p.busco ? `<p class="of"><b>Busca:</b> ${esc(p.busco)}</p>` : ""}${links ? `<p class="of">${links}</p>` : ""}
-      <div class="acciones"><button data-contactar="${esc(p.id)}">Contactar</button>
+      ${p.ofrezco ? `<p class="of"><b>Puede aportar:</b> ${esc(p.ofrezco)}</p>` : ""}${p.busco ? `<p class="of"><b>Busca:</b> ${esc(p.busco)}</p>` : ""}${links ? `<p class="of">${links}</p>` : ""}
+      <div class="acciones"><span class="badge">Perfil público autorizado</span><button data-contactar="${esc(p.id)}">Contactar</button><button class="sec" data-propuesta="${esc(p.id)}">Proponer colaboración</button>
       ${p.c_email ? `<button class="sec" data-mail="${esc(p.id)}">Correo</button>` : ""}
       ${p.c_wa ? `<button class="sec" data-wa="${esc(p.id)}">WhatsApp</button>` : ""}
       ${CFG.supabaseUrl ? `<button class="sec" data-rate="${esc(p.id)}">Calificar colaboración</button>` : ""}</div></article>`;
@@ -66,12 +72,12 @@
     const L = filtered();
     $("#conteo").textContent = `${L.length} de ${P.length} personas`;
     $("#lista").innerHTML = L.length ? L.sort((a, b) => b.indice - a.indice).map(card).join("")
-      : `<div class="vacio">${P.length ? "Sin resultados con esos filtros." : "Aún no hay perfiles publicados. Los perfiles aparecen cuando cada persona da su consentimiento (ver pestaña Privacidad)."}</div>`;
+      : `<div class="vacio">${P.length ? (F().estado ? `Esta región todavía tiene poca representación en la red. ¿Te gustaría contribuir a visibilizar a los actores que trabajan aquí? <br><button class="grande" data-ir="participa">Súmate a la red</button>` : "Sin resultados con esos filtros.") : "Aún no hay perfiles publicados. Los perfiles aparecen cuando cada persona da su consentimiento (ver Acerca de la red)."}</div>`;
     if (mapa) drawMap(L);
-    if (netBuilt) drawNet();
+    if (netBuilt && TAB === "conexiones") drawNet();
   }
-  ["#q", "#f-tema", "#f-red", "#f-estado", "#f-act", "#f-coord", "#f-idx"].forEach((s) => $(s).addEventListener("input", render));
-  $("#limpiar").onclick = () => { $("#q").value = ""; ["#f-tema", "#f-red", "#f-estado", "#f-act"].forEach((s) => ($(s).value = "")); $("#f-coord").checked = false; $("#f-idx").value = 0; render(); };
+  ["#q", "#f-tema", "#f-red", "#f-estado", "#f-act", "#f-coord", "#f-idx", "#f-actor", "#f-sector", "#f-poliz", "#f-part", "#f-ofrece", "#f-busca"].forEach((s) => $(s).addEventListener("input", render));
+  $("#limpiar").onclick = () => { ["#q", "#f-ofrece", "#f-busca"].forEach((s) => ($(s).value = "")); ["#f-tema", "#f-red", "#f-estado", "#f-act", "#f-actor", "#f-sector", "#f-poliz", "#f-part"].forEach((s) => ($(s).value = "")); $("#f-coord").checked = false; $("#f-idx").value = 0; render(); };
 
   // ---------- contacto ----------
   const byId = (id) => P.find((p) => p.id === id);
@@ -82,13 +88,16 @@
     if (t.dataset.mail) { const p = byId(t.dataset.mail); window.location.href = "mailto:" + dec(p.c_email) + "?subject=" + encodeURIComponent("Contacto desde el Directorio de Polinizadores"); }
     if (t.dataset.wa) { const p = byId(t.dataset.wa); window.open("https://wa.me/" + dec(p.c_wa) + "?text=" + encodeURIComponent("Hola, te escribo desde el Directorio de Polinizadores de México."), "_blank", "noopener,noreferrer"); }
     if (t.dataset.contactar) openContact(byId(t.dataset.contactar));
+    if (t.dataset.propuesta) openContact(byId(t.dataset.propuesta), true);
+    if (t.dataset.ir) { e.preventDefault(); show(t.dataset.ir === "privacidad" ? "acerca" : t.dataset.ir); if (t.dataset.ir === "privacidad") $("#privacidad").scrollIntoView(); }
+    if (t.dataset.perfil) { const p = byId(t.dataset.perfil); show("comunidad"); $("#q").value = p.nombre; render(); }
     if (t.dataset.rate) openRate(byId(t.dataset.rate));
   });
-  function openContact(p) {
+  function openContact(p, colab) {
     if (DB.demo || !CFG.contactEndpoint) { dlgBody.innerHTML = `<h3>Contactar a ${esc(p.nombre)}</h3><p>${DB.demo ? "Esto es una demostración con perfiles ficticios; no se envían mensajes." : "El formulario de contacto aún no está configurado en este sitio (ver <code>docs/DESPLIEGUE.md</code>)."}</p><button value="x">Cerrar</button>`; dlg.showModal(); return; }
     dlgBody.innerHTML = `<h3>Contactar a ${esc(p.nombre)}</h3><p class="nota">Tu mensaje se reenvía sin mostrar el correo de la persona. Incluye tu correo para que pueda responderte.</p>
-      <input name="de" type="email" placeholder="Tu correo" required style="width:100%;margin:.3rem 0"><input name="asunto" placeholder="Asunto" required style="width:100%;margin:.3rem 0">
-      <textarea name="msg" placeholder="Cuéntale en qué podrían colaborar" required></textarea>
+      <input name="de" type="email" placeholder="Tu correo" required style="width:100%;margin:.3rem 0"><input name="asunto" placeholder="Asunto" required style="width:100%;margin:.3rem 0" value="${colab ? "Propuesta de colaboración" : ""}">
+      <textarea name="msg" placeholder="${colab ? "Cuéntale qué buscas, qué puedes aportar y qué tipo de colaboración propones" : "Cuéntale en qué podrían colaborar"}" required></textarea>
       <label><input type="checkbox" name="ok" required> Acepto que mis datos se usen solo para este mensaje.</label>
       <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="acciones" style="margin-top:.5rem"><button type="button" id="enviar">Enviar</button><button value="x" class="sec">Cancelar</button></div><p id="est"></p>`;
@@ -121,12 +130,12 @@
     if (nivel === "municipio") {
       const pm = {}, pe = {};
       L.forEach((p) => { if (p.municipio && MUNI[p.municipio]) (pm[p.municipio] = pm[p.municipio] || []).push(p); else p.estados.forEach((e) => (pe[e] = (pe[e] || 0) + 1)); });
-      Object.entries(pm).forEach(([c, a]) => dot([MUNI[c].lat, MUNI[c].lon], a.length, `${MUNI[c].n}, ${MUNI[c].e}`, "#e0a30b", () => { $("#f-estado").value = MUNI[c].e; $("#q").value = ""; show("buscar"); render(); }));
-      Object.entries(pe).forEach(([e, n]) => GEO[e] && dot(GEO[e], n, `${e} (sin municipio)`, "#bbb", () => { $("#f-estado").value = e; show("buscar"); render(); }));
+      Object.entries(pm).forEach(([c, a]) => dot([MUNI[c].lat, MUNI[c].lon], a.length, `${MUNI[c].n}, ${MUNI[c].e}`, "#e0a30b", () => { $("#f-estado").value = MUNI[c].e; $("#q").value = ""; show("comunidad"); render(); }));
+      Object.entries(pe).forEach(([e, n]) => GEO[e] && dot(GEO[e], n, `${e} (sin municipio)`, "#bbb", () => { $("#f-estado").value = e; show("comunidad"); render(); }));
       const sin = Object.values(pe).reduce((a, b) => a + b, 0); $("#map-nota").textContent = `Municipio: ${Object.keys(pm).length} municipios con personas; en gris, quienes solo indicaron estado (${sin}).`;
     } else {
       const cnt = {}; L.forEach((p) => p.estados.forEach((e) => (cnt[e] = (cnt[e] || 0) + 1)));
-      Object.entries(cnt).forEach(([e, n]) => GEO[e] && dot(GEO[e], n, e, "#e0a30b", () => { $("#f-estado").value = e; show("buscar"); render(); }));
+      Object.entries(cnt).forEach(([e, n]) => GEO[e] && dot(GEO[e], n, e, "#e0a30b", () => { $("#f-estado").value = e; show("comunidad"); render(); }));
       $("#map-nota").textContent = "Ubicación a nivel de estado, nunca domicilios. Haz clic en un punto para filtrar.";
     }
   }
@@ -161,7 +170,7 @@
     const nd = g.selectAll("circle").data(nodes).join("circle").attr("r", (d) => 4 + d.indice * 2).attr("fill", (d) => color(key(d))).attr("stroke", "#fff")
       .call(d3.drag().on("start", (e, d) => { if (!e.active) sim.alphaTarget(.3).restart(); d.fx = d.x; d.fy = d.y; }).on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; }).on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = d.fy = null; }));
     nd.append("title").text((d) => `${d.nombre} (${d.indice}★) — ${d.institucion}`);
-    nd.on("click", (e, d) => { $("#q").value = d.nombre; show("buscar"); render(); });
+    nd.on("click", (e, d) => { $("#q").value = d.nombre; show("comunidad"); render(); });
     sim = d3.forceSimulation(nodes).force("link", d3.forceLink(links).distance(40).strength((l) => l.w * .3)).force("charge", d3.forceManyBody().strength(-30)).force("center", d3.forceCenter(W / 2, H / 2)).force("collide", d3.forceCollide(10))
       .on("tick", () => { ln.attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y).attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y); nd.attr("cx", (d) => d.x).attr("cy", (d) => d.y); });
     netBuilt = true;
@@ -169,12 +178,34 @@
   $("#map-nivel").addEventListener("input", () => mapa && drawMap(filtered()));
   ["#red-modo", "#red-color"].forEach((s) => $(s).addEventListener("input", drawNet));
 
-  // ---------- panorama ----------
-  function panorama() {
-    const bars = (title, obj) => { const m = Math.max(1, ...Object.values(obj)); return `<h3>${title}</h3>` + Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar"><span class="l">${esc(k)}</span><i style="width:${v / m * 260}px"></i> ${v}</div>`).join(""); };
-    const c = (f) => { const o = {}; P.forEach((p) => f(p).forEach((x) => (o[x] = (o[x] || 0) + 1))); return o; };
-    $("#panorama").innerHTML = bars("Personas por tema", c((p) => p.temas.map((t) => DB.temas[t]))) + bars("Personas por red", c((p) => p.redes.map((r) => "Red " + r))) + bars("Personas por estado", c((p) => p.estados));
+  // ---------- inicio ----------
+  let inicioListo = false;
+  async function inicio() {
+    if (inicioListo) return; inicioListo = true;
+    const [act, cont] = await Promise.all([fetch("data/actividades.json").then((r) => r.json()).catch(() => ({ eventos: [] })), fetch("data/contenido.json").then((r) => r.json()).catch(() => ({ fichas: [] }))]);
+    const hoy = new Date().toISOString().slice(0, 10), prox = (act.eventos || []).filter((e) => (e.fecha_fin || e.fecha_inicio) >= hoy).sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
+    const orgs = [...new Set(P.map((p) => (p.institucion || "").trim()).filter(Boolean))].sort();
+    const est = {}; P.forEach((p) => p.estados.forEach((e) => (est[e] = (est[e] || 0) + 1)));
+    const kpi = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
+    $("#ini-kpi").innerHTML = kpi(P.length, "integrantes con perfil público") + kpi(Object.keys(est).length, "estados con presencia") + kpi(orgs.length, "organizaciones e instituciones") + kpi(prox.length, "actividades próximas");
+    const m = Math.max(1, ...Object.values(est));
+    $("#ini-estados").innerHTML = Object.entries(est).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([k, v]) => `<div class="bar"><span class="l">${esc(k)}</span><i style="width:${v / m * 160}px"></i> ${v}</div>`).join("") || '<p class="nota">Aún no hay perfiles públicos. <a href="#" data-ir="participa">Sé la primera persona en sumarte.</a></p>';
+    $("#ini-agenda").innerHTML = prox.slice(0, 3).map((e) => `<div class="card"><b>${esc(e.titulo)}</b><br><span class="nota">${esc(e.fecha_inicio)} · ${esc(e.modalidad)}</span></div>`).join("") || '<p class="nota">No hay actividades próximas. <a href="publicar.html">Publica la primera.</a></p>';
+    $("#ini-recursos").innerHTML = (cont.fichas || []).slice(0, 2).map((f) => `<div class="card"><span class="chip">${esc(f.categoria)}</span> <b>${esc(f.titulo)}</b><br><span class="nota">${esc(f.resumen)}</span></div>`).join("");
+    $("#ini-orgs").innerHTML = orgs.slice(0, 30).map((o) => `<span class="chip">${esc(o)}</span>`).join("") || '<span class="nota">Aún no hay organizaciones registradas.</span>';
   }
+
+  // ---------- lista accesible de conexiones ----------
+  $("#ver-lista").onclick = () => {
+    const vis = $("#red-lista").hidden;
+    $("#red-lista").hidden = !vis; $("#grafo").style.display = vis ? "none" : ""; $("#ver-lista").textContent = vis ? "Ver como visualización" : "Ver como lista accesible";
+    if (!vis) return;
+    const L = filtered().slice(0, 200);
+    $("#red-lista").innerHTML = L.map((p) => {
+      const afines = L.filter((q) => q.id !== p.id).map((q) => ({ q, w: .5 * jac(p.temas, q.temas) + .5 * jac(p.actividades, q.actividades) })).filter((x) => x.w >= .3).sort((x, y) => y.w - x.w).slice(0, 3);
+      return `<div class="card"><b>${esc(p.nombre)}</b> <span class="nota">${esc(p.institucion)}</span><br>${afines.length ? "Afín con: " + afines.map((x) => `<button class="enlace" data-perfil="${esc(x.q.id)}">${esc(x.q.nombre)}</button>`).join(", ") : '<span class="nota">Sin afinidades fuertes con el resto de este filtro.</span>'}</div>`;
+    }).join("") || '<p class="nota">No hay integrantes con estos filtros.</p>';
+  };
 
   // ---------- aprende ----------
   let aprendeListo = false;
@@ -197,15 +228,18 @@
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
     document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === "tab-" + t));
     TAB = t;
-    $("#filtros").style.display = ["buscar", "mapa", "red"].includes(t) ? "flex" : "none";
-    document.querySelectorAll(".solo-buscar").forEach((e) => (e.style.display = t === "buscar" ? "" : "none"));
-    if (t === "buscar" || t === "mapa") render();
+    $("#filtros").style.display = ["comunidad", "mapa", "conexiones"].includes(t) ? "" : "none";
+    document.querySelectorAll(".solo-comunidad").forEach((e) => (e.style.display = t === "comunidad" ? "" : "none"));
+    if (t === "comunidad" || t === "mapa") render();
     document.dispatchEvent(new CustomEvent("pestana", { detail: t }));
-    if (t === "aprende") aprende();
+    if (t === "conocimiento") aprende();
+    if (t === "inicio") inicio();
     if (t === "mapa") { if (!mapa) initMap(); setTimeout(() => mapa.invalidateSize(), 50); }
-    if (t === "red") drawNet();
-    if (t === "datos") panorama();
+    if (t === "conexiones") drawNet();
+    document.querySelectorAll("nav button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.tab === t));
+    window.scrollTo(0, 0);
   }
   document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
-  render();
+  document.querySelectorAll(".sub button").forEach((b) => (b.onclick = () => { document.querySelectorAll(".sub button").forEach((x) => x.classList.toggle("on", x === b)); document.querySelectorAll(".subsec").forEach((s) => (s.hidden = s.id !== "sub-" + b.dataset.sub)); }));
+  show("inicio");
 })();

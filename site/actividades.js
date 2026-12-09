@@ -7,6 +7,8 @@
   const fmt = (d) => { if (!d) return ""; const [y, m, dd] = d.split("-"); return `${+dd} ${MES[+m - 1]} ${y}`; };
   const hoy = () => new Date().toISOString().slice(0, 10);
   const ICONO = { video: "Video", red_social: "Red social", documento: "Documento", sitio: "Sitio" };
+  const CAT = { eventos: ["congreso", "charla", "jornada"], capacitacion: ["curso", "taller"], convocatorias: ["convocatoria"], voluntariado: ["voluntariado", "monitoreo"], oportunidades: ["oportunidad"], reuniones: ["reunion"] };
+  const catDe = (t) => Object.keys(CAT).find((k) => CAT[k].includes(t)) || "eventos";
   let D = null, listo = false;
 
   async function cargar() {
@@ -17,19 +19,18 @@
     $("#ac-demo").hidden = !D.demo;
     const est = [...new Set(D.eventos.map((e) => e.estado).filter(Boolean))].sort();
     $("#ac-estado").innerHTML += est.map((x) => `<option>${esc(x)}</option>`).join("");
-    ["#ac-q", "#ac-tipo", "#ac-estado", "#ac-pasados"].forEach((x) => $(x).addEventListener("input", eventos));
-    $("#en-tipo").addEventListener("input", enlaces);
+    ["#ac-q", "#ac-cat", "#ac-mod", "#ac-estado", "#ac-pasados"].forEach((x) => $(x).addEventListener("input", eventos));
     $("#ac-fijas").innerHTML = fijas.eventos.map((e) => `<div class="card"><b>${esc(e.titulo)}</b> · ${esc(e.fecha || e.recurrente || "")}<br>${esc(e.descripcion || "")} ${https(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Más información</a>` : ""}</div>`).join("");
     eventos(); galeria(); enlaces();
   }
 
   function eventos() {
-    const q = $("#ac-q").value.toLowerCase(), t = $("#ac-tipo").value, s = $("#ac-estado").value, pas = $("#ac-pasados").checked, h = hoy();
-    const l = D.eventos.filter((e) => (pas || (e.fecha_fin || e.fecha_inicio) >= h) && (!t || e.tipo === t) && (!s || e.estado === s) &&
+    const q = $("#ac-q").value.toLowerCase(), c = $("#ac-cat").value, md = $("#ac-mod").value, s = $("#ac-estado").value, pas = $("#ac-pasados").checked, h = hoy();
+    const l = D.eventos.filter((e) => (pas || (e.fecha_fin || e.fecha_inicio) >= h) && (!c || catDe(e.tipo) === c) && (!md || e.modalidad === md) && (!s || e.estado === s) &&
       (!q || (e.titulo + " " + (e.descripcion || "") + " " + (e.lugar || "") + " " + e.autor.nombre).toLowerCase().includes(q)))
       .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
     $("#ac-lista").innerHTML = l.length ? l.map((e) => `<article class="card"><span class="fecha">${fmt(e.fecha_inicio)}${e.fecha_fin ? " – " + fmt(e.fecha_fin) : ""}</span><span class="chip">${esc(e.tipo)}</span> <span class="chip">${esc(e.modalidad)}</span>
-      <h3>${esc(e.titulo)}</h3><p>${esc(e.descripcion || "")}</p><p class="nota">${esc([e.lugar, e.estado].filter(Boolean).join(", "))} · Organiza: ${esc(e.autor.nombre)}${e.autor.institucion ? " (" + esc(e.autor.institucion) + ")" : ""}</p>
+      <h3>${esc(e.titulo)}</h3><p>${esc(e.descripcion || "")}</p>${e.publico || e.costo ? `<p class="nota">${e.publico ? "Dirigido a: " + esc(e.publico) : ""}${e.publico && e.costo ? " · " : ""}${e.costo ? "Costo: " + esc(e.costo) : ""}</p>` : ""}<p class="nota">${esc([e.lugar, e.estado].filter(Boolean).join(", "))} · Organiza: ${esc(e.autor.nombre)}${e.autor.institucion ? " (" + esc(e.autor.institucion) + ")" : ""}</p>
       ${https(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Más información</a> · ` : ""}<a href="#" data-ics="${esc(e.id)}">Agregar al calendario (.ics)</a></article>`).join("") : '<p class="nota">No hay actividades próximas con estos filtros.</p>';
     document.querySelectorAll("[data-ics]").forEach((a) => (a.onclick = (ev) => { ev.preventDefault(); ics(D.eventos.find((e) => e.id === a.dataset.ics)); }));
   }
@@ -53,11 +54,13 @@
   }
 
   function enlaces() {
-    const t = $("#en-tipo").value;
-    const l = D.enlaces.filter((e) => https(e.url) && (!t || e.tipo === t));
     // Sin iframes ni miniaturas de terceros: solo un enlace saliente (privacidad).
-    $("#en-lista").innerHTML = l.length ? l.map((e) => `<div class="card"><span class="chip">${ICONO[e.tipo] || "Enlace"}</span> <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.titulo)}</a><br><span class="nota">${esc(new URL(e.url).hostname)} · compartido por ${esc(e.autor.nombre)}</span></div>`).join("") : '<p class="nota">Aún no hay enlaces.</p>';
+    const tarj = (e) => `<div class="card"><span class="chip">${ICONO[e.tipo] || "Enlace"}</span> <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.titulo)}</a><br><span class="nota">${esc(new URL(e.url).hostname)} · compartido por ${esc(e.autor.nombre)}</span></div>`;
+    const ok = D.enlaces.filter((e) => https(e.url));
+    const bi = ok.filter((e) => e.tipo !== "red_social"), ex = ok.filter((e) => e.tipo === "red_social");
+    $("#bi-lista").innerHTML = bi.length ? bi.map(tarj).join("") : '<p class="nota">Aún no hay documentos ni videos compartidos.</p>';
+    $("#ex-lista").innerHTML = ex.length ? ex.map(tarj).join("") : '<p class="nota">Aún no hay redes sociales compartidas.</p>';
   }
 
-  document.addEventListener("pestana", (e) => { if (e.detail === "actividades" || e.detail === "galeria") cargar(); });
+  document.addEventListener("pestana", (e) => { if (e.detail === "agenda" || e.detail === "conocimiento") cargar(); });
 })();

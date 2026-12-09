@@ -1,6 +1,6 @@
 [hidden]{display:none!important}
-:root{--verde:#2f6b3a;--ambar:#e0a30b;--fondo:#faf8f1;--txt:#222;--gris:#666}
-*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--fondo);color:var(--txt)}
+:root{--verde:#245B45;--verde2:#78A66A;--ambar:#E6B84D;--terracota:#D58B58;--fondo:#F4F1E8;--txt:#222;--gris:#5f5f5f}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fondo);color:var(--txt)}
 header{background:var(--verde);color:#fff;padding:1rem 1.2rem .5rem}header h1{margin:0;font-size:1.4rem}header p{margin:.2rem 0 .6rem;opacity:.9}
 #aviso-demo{background:var(--ambar);color:#222;padding:.4rem .7rem;border-radius:6px;margin:.4rem 0}
 nav button{background:transparent;border:0;color:#fff;padding:.5rem .9rem;cursor:pointer;font-size:1rem;border-bottom:3px solid transparent}
@@ -37,3 +37,54 @@ dialog textarea{width:100%;min-height:110px}footer{text-align:center;color:var(-
 .lb img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
 .fecha{display:inline-block;background:var(--verde,#2f6b3a);color:#fff;border-radius:6px;padding:.1rem .5rem;margin-right:.4rem;font-size:.85rem}
 .aviso{background:#fff7dc;border:1px solid #e6cf7a;border-radius:8px;padding:.7rem .9rem;font-size:.92rem;margin-bottom:.8rem}
+
+/* ---- Rediseño: Red de Polinizadores de México ---- */
+.saltar{position:absolute;left:-999px;top:0;background:#fff;color:var(--verde);padding:.5rem 1rem;z-index:10}.saltar:focus{left:0}
+:focus-visible{outline:3px solid var(--terracota);outline-offset:2px}
+.marca{display:flex;gap:.7rem;align-items:center}.logo{font-size:2rem}
+nav{display:flex;gap:.1rem;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav button.cta{margin-left:auto;background:var(--ambar);color:#222;border-radius:8px;font-weight:600;border-bottom:3px solid transparent}
+nav button.cta.on{border-color:#fff}
+.hero{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;background:#fff;border:1px solid #e2dfd0;border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.hero h2{margin:.2rem 0;font-size:1.7rem;color:var(--verde)}.lema{font-size:1.15rem;color:var(--terracota);font-weight:600;margin:.2rem 0 .8rem}
+.hero-iconos{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;font-size:2.4rem;text-align:center}
+.valores{text-align:center;color:var(--verde);letter-spacing:.03em}
+.botones{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+button.grande,a.boton.grande{font-size:1.05rem;padding:.65rem 1.1rem;border-radius:8px;cursor:pointer;background:var(--verde);color:#fff;border:1px solid var(--verde);text-decoration:none;display:inline-block}
+button.grande.sec,a.boton.grande.sec{background:#fff;color:var(--verde)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:1rem 0}
+.kpi{background:#fff;border:1px solid #e2dfd0;border-radius:10px;padding:.8rem;text-align:center}.kpi b{display:block;font-size:1.8rem;color:var(--verde)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-iconos{display:none}.dos{grid-template-columns:1fr}nav button.cta{margin-left:0}}
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;margin:.6rem 0 1rem}.nivel.pronto{opacity:.7}
+.mas{display:inline-block}.mas summary{cursor:pointer;padding:.4rem .5rem}.mas[open]{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sub{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}.sub button{cursor:pointer;background:#fff;color:var(--verde);border-color:var(--verde)}.sub button.on{background:var(--verde);color:#fff}
+.pasos{line-height:1.8}.card .badge{font-size:.75rem;color:var(--verde);border:1px solid var(--verde2);border-radius:99px;padding:0 .45rem}
+.chip.actor{background:#f6dcc6}.chip.sector{background:#dcebd5}.chip.poliz{background:#fbeeb9}
+.card.vacio-reg{background:#fff7dc;grid-column:1/-1}
+.acciones .enlace{background:none;border:0;color:var(--verde);text-decoration:underline;cursor:pointer;padding:.4rem 0}
+
+/* ---- Móvil: evitar desbordes horizontales ---- */
+#lista{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}
+#ap-lista{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.niveles{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.bar span.l{width:min(260px,45%);flex:none}.bar i{max-width:40%}
+#filtros input,#filtros select{min-width:0;max-width:100%}
+.ctl select,.ctl input{max-width:100%}
+.card,.hero,.card *{overflow-wrap:anywhere}
+.mas[open]{width:100%}
+@media(max-width:600px){
+ main{padding:.8rem}
+ #filtros{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+ #filtros input[type=search]{grid-column:1/-1}
+ #filtros .mas,#filtros #conteo,#filtros #limpiar{grid-column:1/-1}
+ #conteo{margin-left:0}
+ .hero{padding:1rem}.hero h2{font-size:1.4rem}
+ .botones>*{flex:1 1 100%;text-align:center}
+ #mapa{height:420px}#grafo{height:480px}
+ .acciones button,.acciones .badge{flex:1 1 auto}
+ nav button{padding:.5rem .7rem}
+}
+@media(max-width:600px){header{padding:.7rem .8rem .3rem}.marca{gap:.5rem}header h1{font-size:1.15rem}.logo{font-size:1.5rem}header p{font-size:.9rem}#aviso-demo{font-size:.85rem}}
+.dos>*{min-width:0}@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}

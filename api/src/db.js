@@ -57,3 +57,9 @@ CREATE TABLE IF NOT EXISTS contactos_log (   -- solo conteo para limitar abuso; 
   destinatario TEXT NOT NULL, fecha TEXT DEFAULT (datetime('now'))
 );
 `);
+
+// Migracion: campos de la Red (tipo de actor, sector, polinizadores, participacion)
+for (const [col, def] of [["tipo_actor", "''"], ["sector", "''"], ["polinizadores", "'[]'"], ["participacion", "'[]'"]]) {
+  try { db.exec(`ALTER TABLE personas ADD COLUMN ${col} TEXT DEFAULT ${def}`); } catch { /* ya existe */ }
+}
+for (const col of ["costo", "publico"]) { try { db.exec(`ALTER TABLE eventos ADD COLUMN ${col} TEXT DEFAULT ''`); } catch { /* ya existe */ } }

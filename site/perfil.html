@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Mi perfil · Directorio de Polinizadores</title>
+<title>Mi perfil · Red de Polinizadores de México</title>
 <link rel="stylesheet" href="style.css">
 <style>
  form.perfil{display:grid;gap:1rem;max-width:760px}fieldset{border:1px solid #d8d4c2;border-radius:10px;background:#fff;padding:.8rem 1rem}
@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<header><h1>🐝 Mi perfil en el Directorio de Polinizadores</h1><p>Tú decides qué se publica. Nada aparece en el directorio hasta que lo autorices.</p></header>
+<header><h1>🐝 Mi perfil en la Red de Polinizadores de México</h1><p>Tú decides qué se publica. Nada aparece en el directorio hasta que lo autorices.</p></header>
 <main>
  <p><a href="publicar.html">➕ Publicar actividades, imágenes y enlaces</a></p>
  <div id="demo" class="aviso" hidden><b>Esta es una demostración.</b> La edición de perfiles solo funciona en el sitio oficial del directorio, con el enlace personal que recibes por correo.</div>
@@ -37,6 +37,11 @@
     <button type="button" id="foto-borrar" class="sec">Quitar foto</button> <span id="foto-est"></span></div></div>
   </fieldset>
 
+  <fieldset><legend>Paso 1 · Cómo participas</legend>
+   <label class="b" for="tipo_actor">Tipo de actor</label><select id="tipo_actor"><option value="">—</option></select>
+   <label class="b" for="sector">Sector con el que te identificas principalmente</label><select id="sector"><option value="">—</option></select>
+  </fieldset>
+
   <fieldset><legend>Quién eres</legend>
    <label class="b" for="nombre">Nombre</label><input type="text" id="nombre" maxlength="120" required>
    <label class="b" for="institucion">Institución u organización</label><input type="text" id="institucion" maxlength="160">
@@ -48,7 +53,9 @@
    <label class="b" for="municipio">Municipio principal (opcional)</label><select id="municipio"><option value="">—</option></select>
   </fieldset>
 
-  <fieldset><legend>Temas y actividades</legend>
+  <fieldset><legend>Paso 2 · Capacidades e intereses</legend>
+   <p class="nota">Grupos de polinizadores con los que trabajas</p><div class="checks" id="polinizadores"></div>
+   <p class="nota">Tipo de colaboración que te interesa</p><div class="checks" id="participacion"></div>
    <p class="nota">Redes de la ENCUSP en las que participas</p><div class="checks" id="redes"></div>
    <p class="nota">Temas</p><div class="checks" id="temas"></div>
    <p class="nota">Actividades</p><div class="checks" id="actividades"></div>
@@ -56,8 +63,8 @@
   </fieldset>
 
   <fieldset><legend>Para colaborar</legend>
-   <label class="b" for="ofrezco">Lo que puedo ofrecer (asesoría, datos, formación, espacios…)</label><textarea id="ofrezco" maxlength="300"></textarea>
-   <label class="b" for="busco">Lo que busco (colaboradores, datos, financiamiento, aprender…)</label><textarea id="busco" maxlength="300"></textarea>
+   <label class="b" for="ofrezco">¿Qué puedes aportar? (asesoría, datos, formación, espacios, identificación de especies…)</label><textarea id="ofrezco" maxlength="300"></textarea>
+   <label class="b" for="busco">¿Qué estás buscando? (colaboradores, sitios, capacitación, financiamiento, aprender…)</label><textarea id="busco" maxlength="300"></textarea>
    <div class="grid2">
     <div><label class="b" for="orcid">ORCID (0000-0000-0000-0000)</label><input type="text" id="orcid" maxlength="19"></div>
     <div><label class="b" for="web">Sitio web (https://…)</label><input type="url" id="web"></div>
@@ -66,9 +73,9 @@
    </div>
   </fieldset>
 
-  <fieldset><legend>Contacto y privacidad</legend>
+  <fieldset><legend>Paso 3 · Información pública y privacidad</legend>
    <div class="aviso">Por defecto, quien quiera escribirte lo hace por un formulario que te reenvía el mensaje <b>sin mostrar tu correo</b>. Tu correo y teléfono están cifrados y nunca se publican a menos que lo autorices abajo.</div>
-   <label class="b"><input type="checkbox" id="publicar"> <b>Autorizo publicar mi perfil</b> (nombre, institución, estados, temas, actividades, descripción, foto y enlaces que llené) en el directorio público.</label>
+   <label class="b"><input type="checkbox" id="publicar"> <b>Autorizo publicar mi perfil</b> (nombre, institución, estados, temas, actividades, descripción, foto y enlaces que llené) en la red (público).</label>
    <label class="b"><input type="checkbox" id="mostrar_correo"> Mostrar mi correo para que me escriban directamente</label>
    <label class="b"><input type="checkbox" id="mostrar_whatsapp"> Mostrar un botón de WhatsApp</label>
    <label class="b" for="telefono">Teléfono de WhatsApp (10 dígitos; solo se usa si activas el botón)</label><input type="tel" id="telefono" placeholder="55 1234 5678" maxlength="16">

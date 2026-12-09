@@ -6,7 +6,7 @@
   const dicho = (t, ok) => { const m = $("#msg"); m.textContent = t; m.className = ok ? "ok" : "err"; };
 
   const r = await api("GET", "/api/yo/actividades").catch(() => ({ ok: false, status: 0 }));
-  if (r.status === 404 || r.status === 0) { $("#demo").hidden = false; return; }
+  if ([404, 501, 0].includes(r.status)) { $("#demo").hidden = false; return; }
   if (!r.ok) { $("#sinsesion").hidden = false; return; }
   let D = await r.json();
   $("#app").hidden = false;
@@ -34,7 +34,7 @@
     else dicho(j.error || j.message || "No se pudo guardar.", false);
     void ok;
   };
-  $("#f-ev").onsubmit = (e) => { e.preventDefault(); enviar(api("POST", "/api/yo/eventos", { titulo: $("#ev-titulo").value, tipo: $("#ev-tipo").value, modalidad: $("#ev-mod").value, fecha_inicio: $("#ev-ini").value, fecha_fin: $("#ev-fin").value, estado_geo: $("#ev-estado").value, lugar: $("#ev-lugar").value, descripcion: $("#ev-desc").value, url: $("#ev-url").value }), 0, e.target); };
+  $("#f-ev").onsubmit = (e) => { e.preventDefault(); enviar(api("POST", "/api/yo/eventos", { titulo: $("#ev-titulo").value, tipo: $("#ev-tipo").value, modalidad: $("#ev-mod").value, fecha_inicio: $("#ev-ini").value, fecha_fin: $("#ev-fin").value, estado: $("#ev-estado").value, costo: $("#ev-costo").value, publico: $("#ev-publico").value, lugar: $("#ev-lugar").value, descripcion: $("#ev-desc").value, url: $("#ev-url").value }), 0, e.target); };
   $("#f-en").onsubmit = (e) => { e.preventDefault(); enviar(api("POST", "/api/yo/enlaces", { tipo: $("#en-tipo").value, titulo: $("#en-titulo").value, url: $("#en-url").value }), 0, e.target); };
   $("#f-ga").onsubmit = (e) => {
     e.preventDefault(); if (!$("#ga-ok").checked) return dicho("Debes confirmar la declaración de autoría y consentimiento.", false);

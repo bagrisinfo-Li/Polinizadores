@@ -8,7 +8,7 @@ import { mkdirSync, unlinkSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { db } from "./db.js";
 import { BASE_URL, PORT, HOST, PUBLIC_DIR, TOKEN_DIAS, SESION_HORAS, TAXONOMIA } from "./config.js";
-import { cifrar, descifrar, hashCorreo, hashToken, nuevoToken } from "./seguridad.js";
+import { cifrar, descifrar, hashCorreo, hashToken, nuevoToken, idPublico } from "./seguridad.js";
 import { aPerfil, exportarDirectorio, exportarTodo, borrarArchivosGaleria } from "./exportar.js";
 import { registrarPublicaciones } from "./publicaciones.js";
 import { enviar } from "./correo.js";
@@ -64,6 +64,25 @@ export function crearApp() {
     return { ok: true, mensaje: "Si el correo esta registrado, recibiras un enlace para editar tu perfil." };
   });
 
+  // 2b) Registro abierto: crea un perfil NO publico y envia el enlace personal (verifica que el correo es de quien se registra)
+  app.post("/api/registro", { config: { rateLimit: { max: 5, timeWindow: "1 hour" } } }, async (req, reply) => {
+    const b = req.body || {}, T = TAXONOMIA, resp = { ok: true, mensaje: "Si el correo es valido, recibiras un enlace para completar tu perfil. Revisa tambien tu carpeta de spam." };
+    if (b.web) return resp;   // honeypot
+    if (!b.ok) return reply.code(400).send({ error: "Debes aceptar el aviso de privacidad para registrarte." });
+    const nombre = txt(b.nombre, 120);
+    if (nombre.length < 2 || !esCorreo(b.correo)) return reply.code(400).send({ error: "Escribe tu nombre y un correo valido." });
+    const h = hashCorreo(b.correo);
+    let p = db.prepare("SELECT id, nombre FROM personas WHERE correo_hash = ?").get(h);
+    if (!p) {
+      const id = idPublico(), estados = solo([b.estado], [...Object.keys(await estadosValidos()), "Nacional", "Otro país"]);
+      db.prepare("INSERT INTO personas (id, correo_hash, correo_enc, nombre, estados, tipo_actor, sector) VALUES (?,?,?,?,?,?,?)")
+        .run(id, h, cifrar(String(b.correo).trim().toLowerCase()), nombre, JSON.stringify(estados), T.tipos_actor.includes(b.tipo_actor) ? b.tipo_actor : "", T.sectores.includes(b.sector) ? b.sector : "");
+      p = { id, nombre };
+    }
+    await enviarEnlace(p, String(b.correo).trim());
+    return resp;
+  });
+
   app.get("/api/yo", { preHandler: requiere }, async (req) => aPerfil(req.persona));
 
   app.put("/api/yo", { preHandler: requiere }, async (req, reply) => {
@@ -78,12 +97,14 @@ export function crearApp() {
     if ("telefono" in b) { const d = String(b.telefono || "").replace(/\D/g, "").slice(-10); telefono = d.length === 10 ? cifrar(d) : d === "" ? null : (() => { throw Object.assign(new Error("Telefono invalido (10 digitos)"), { statusCode: 400 }); })(); }
     const publicar = b.publicar ? 1 : 0, mc = publicar && b.mostrar_correo ? 1 : 0, mw = publicar && b.mostrar_whatsapp && telefono ? 1 : 0;
     const cons = publicar ? (p.consentimiento_fecha || new Date().toISOString()) : null;
-    db.prepare(`UPDATE personas SET nombre=?, institucion=?, estados=?, municipio_cve=?, redes=?, temas=?, actividades=?, descripcion=?, ofrezco=?, busco=?, enlaces=?,
+    db.prepare(`UPDATE personas SET nombre=?, institucion=?, estados=?, municipio_cve=?, redes=?, temas=?, actividades=?, descripcion=?, ofrezco=?, busco=?, enlaces=?, tipo_actor=?, sector=?, polinizadores=?, participacion=?,
       coordina=?, telefono_enc=?, publicar=?, mostrar_correo=?, mostrar_whatsapp=?, consentimiento_fecha=?, actualizado=datetime('now') WHERE id=?`).run(
       txt(b.nombre, 120) || p.nombre, txt(b.institucion, 160), JSON.stringify(solo(b.estados, [...Object.keys(await estadosValidos()), "Nacional", "Otro país"])),
       /^\d{5}$/.test(b.municipio_cve || "") ? b.municipio_cve : "", JSON.stringify(solo(b.redes?.map(String), Object.keys(T.redes)).map(Number)),
       JSON.stringify(solo(b.temas?.map(String), Object.keys(T.temas)).map(Number)), JSON.stringify(solo(b.actividades, T.actividades)),
-      txt(b.descripcion, 700), txt(b.ofrezco, 300), txt(b.busco, 300), JSON.stringify(enlaces), b.coordina ? 1 : 0, telefono, publicar, mc, mw, cons, p.id);
+      txt(b.descripcion, 700), txt(b.ofrezco, 300), txt(b.busco, 300), JSON.stringify(enlaces),
+      T.tipos_actor.includes(b.tipo_actor) ? b.tipo_actor : "", T.sectores.includes(b.sector) ? b.sector : "", JSON.stringify(solo(b.polinizadores, T.polinizadores)), JSON.stringify(solo(b.participacion, T.participacion)),
+      b.coordina ? 1 : 0, telefono, publicar, mc, mw, cons, p.id);
     exportarTodo();
     return aPerfil(db.prepare("SELECT * FROM personas WHERE id=?").get(p.id));
   });
@@ -155,10 +176,10 @@ export async function enlaceNuevo(personaId) {
 }
 export async function enviarEnlace(p, correo) {
   const enlace = await enlaceNuevo(p.id);
-  await enviar({ to: correo, subject: "Tu perfil en el Directorio de Polinizadores de México", text:
+  await enviar({ to: correo, subject: "Tu perfil en la Red de Polinizadores de México", text:
 `Hola ${p.nombre},
 
-Este enlace personal te permite revisar y completar tu perfil en el Directorio de Polinizadores de México: agregar una fotografía, tus temas, lo que ofreces y buscas, y decidir qué información se hace pública. Nada se publica sin tu autorización.
+Este enlace personal te permite revisar y completar tu perfil en la Red de Polinizadores de México: agregar una fotografía, tus temas, lo que ofreces y buscas, y decidir qué información se hace pública. Nada se publica sin tu autorización.
 
 ${enlace}
 

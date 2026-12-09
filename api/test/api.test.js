@@ -95,3 +95,28 @@ test("cancelacion: borra perfil, foto y desaparece del directorio", async () => 
   assert.equal(db.prepare("SELECT count(*) c FROM personas WHERE id=?").get(id).c, 0);
   assert.equal((await app.inject({ method: "GET", url: "/api/yo", cookies: cookie })).statusCode, 401);
 });
+
+test("registro abierto: crea perfil NO publico, envia enlace y no revela si ya existia", async () => {
+  const antes = bandeja.length;
+  const mal = await app.inject({ method: "POST", url: "/api/registro", payload: { nombre: "Nuevo", correo: "nuevo@ejemplo.org" } });
+  assert.equal(mal.statusCode, 400);                       // sin aceptar privacidad
+  const r = await app.inject({ method: "POST", url: "/api/registro", payload: { nombre: "Nueva Persona", correo: "nueva@ejemplo.org", tipo_actor: "Ciudadanía", sector: "Comunitario", estado: "Oaxaca", ok: true } });
+  assert.equal(r.statusCode, 200); assert.equal(bandeja.length, antes + 1);
+  const fila = db.prepare("SELECT * FROM personas WHERE correo_hash = ?").get(hashCorreo("nueva@ejemplo.org"));
+  assert.equal(fila.publicar, 0); assert.equal(fila.tipo_actor, "Ciudadanía"); assert.equal(fila.sector, "Comunitario");
+  assert.ok(!pub().personas.some((p) => p.nombre === "Nueva Persona"));
+  const r2 = await app.inject({ method: "POST", url: "/api/registro", payload: { nombre: "Otro nombre", correo: "nueva@ejemplo.org", ok: true } });
+  assert.equal(r2.statusCode, 200); assert.equal(r2.json().mensaje, r.json().mensaje);   // misma respuesta
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM personas WHERE correo_hash = ?").get(hashCorreo("nueva@ejemplo.org")).n, 1);
+  const bot = await app.inject({ method: "POST", url: "/api/registro", payload: { nombre: "Bot", correo: "bot@ejemplo.org", ok: true, web: "x" } });
+  assert.equal(bot.statusCode, 200); assert.equal(db.prepare("SELECT COUNT(*) n FROM personas WHERE correo_hash = ?").get(hashCorreo("bot@ejemplo.org")).n, 0);
+});
+test("campos de la red: se validan contra la taxonomia y se exportan solo si el perfil es publico", async () => {
+  const id = "zzz1234567"; db.prepare("INSERT INTO personas (id, correo_hash, correo_enc, nombre) VALUES (?,?,?,?)").run(id, hashCorreo("zeta@ejemplo.org"), cifrar("zeta@ejemplo.org"), "Zeta Prueba");
+  const t = new URL(await enlaceNuevo(id)).searchParams.get("t"), c = (await app.inject(`/api/sesion?t=${t}`)).cookies.find((k) => k.name === "sid"), cookie = { sid: c.value };
+  const x = await app.inject({ method: "PUT", url: "/api/yo", cookies: cookie, payload: { nombre: "Zeta Prueba", tipo_actor: "Empresa", sector: "Inventado", polinizadores: ["Mariposas", "Dragones"], participacion: ["Asesoría"], publicar: true } });
+  assert.equal(x.statusCode, 200); const j = x.json();
+  assert.equal(j.tipo_actor, "Empresa"); assert.equal(j.sector, ""); assert.deepEqual(j.polinizadores, ["Mariposas"]);
+  const p = pub().personas.find((q) => q.id === id); assert.equal(p.tipo_actor, "Empresa"); assert.deepEqual(p.participacion, ["Asesoría"]);
+  assert.ok(pub().tax.sectores.includes("Academia"));
+});

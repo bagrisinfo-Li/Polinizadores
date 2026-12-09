@@ -13,3 +13,7 @@ api/node_modules/
 deploy/.env
 data/private/invitaciones.csv
 site/fotos/
+
+# La plantilla de configuracion (sin secretos) si se versiona
+!.env.example
+!deploy/.env.example

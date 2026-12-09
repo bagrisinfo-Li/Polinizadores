@@ -81,6 +81,39 @@
     "nombre": "Persona Demo",
     "institucion": "Institución Demo"
    }
+  },
+  {
+   "id": "e6",
+   "titulo": "Convocatoria: apoyos para jardines de polinizadores (DEMO)",
+   "tipo": "convocatoria",
+   "modalidad": "virtual",
+   "fecha_inicio": "2027-06-30",
+   "descripcion": "Convocatoria ficticia para probar la categoría.",
+   "url": "https://ejemplo.org/convocatoria",
+   "costo": "Sin costo",
+   "publico": "Organizaciones y colectivos",
+   "autor": {
+    "id": "demo6",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
+  },
+  {
+   "id": "e7",
+   "titulo": "Voluntariado: conteo de polinizadores (DEMO)",
+   "tipo": "voluntariado",
+   "modalidad": "presencial",
+   "fecha_inicio": "2027-05-22",
+   "estado": "Jalisco",
+   "lugar": "Guadalajara",
+   "descripcion": "Actividad ficticia.",
+   "costo": "Sin costo",
+   "publico": "Ciudadanía",
+   "autor": {
+    "id": "demo7",
+    "nombre": "Persona Demo",
+    "institucion": "Institución Demo"
+   }
   }
  ],
  "galeria": [

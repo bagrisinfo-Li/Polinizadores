@@ -5,87 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' https:">
 <meta name="referrer" content="no-referrer">
-<title>Directorio de Investigadores de Polinizadores de México</title>
+<title>Red de Polinizadores de México</title>
+<meta name="description" content="Comunidad abierta de personas, organizaciones e instituciones que trabajan por los polinizadores en México.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header>
-  <h1>🐝 Directorio de polinizadores de México</h1>
-  <p id="sub">Encuentra personas por tema y ubicación, conecta y colabora. <a href="perfil.html" style="color:#fff;text-decoration:underline">¿Eres integrante? Edita tu perfil</a></p>
+  <div class="marca"><span class="logo" aria-hidden="true">🐝</span><div><h1>Red de Polinizadores de México</h1><p id="sub">Conectar para conocer, colaborar y conservar.</p></div></div>
   <div id="aviso-demo" hidden>⚠️ Estás viendo <b>datos ficticios de demostración</b>. Ninguna persona es real.</div>
-  <nav>
-    <button data-tab="buscar" class="on">Buscar</button>
+  <nav aria-label="Secciones principales">
+    <button data-tab="inicio" class="on">Inicio</button>
+    <button data-tab="comunidad">Comunidad</button>
     <button data-tab="mapa">Mapa</button>
-    <button data-tab="red">Red de colaboración</button>
-    <button data-tab="aprende">Aprende</button>
-    <button data-tab="actividades">Actividades</button>
-    <button data-tab="galeria">Galería y enlaces</button>
-    <button data-tab="datos">Panorama</button>
-    <button data-tab="privacidad">Privacidad</button>
+    <button data-tab="conexiones">Conexiones</button>
+    <button data-tab="agenda">Agenda</button>
+    <button data-tab="conocimiento">Conocimiento</button>
+    <button data-tab="acerca">Acerca de la red</button>
+    <button data-tab="participa" class="cta">Participa en la red</button>
   </nav>
 </header>
-<main>
-  <section id="filtros">
-    <input id="q" type="search" placeholder="Buscar por nombre, institución o palabra clave…" aria-label="Buscar">
-    <select id="f-tema" class="solo-buscar"><option value="">Todos los temas</option></select>
-    <select id="f-red"><option value="">Todas las redes</option></select>
-    <select id="f-estado"><option value="">Todos los estados</option></select>
-    <select id="f-act"><option value="">Todas las actividades</option></select>
-    <label class="solo-buscar"><input type="checkbox" id="f-coord"> Dispuesto/a a coordinar</label>
-    <label>Índice ≥ <select id="f-idx"><option value="0">cualquiera</option><option>2</option><option>3</option><option>4</option></select></label>
-    <button id="limpiar">Limpiar</button>
-    <span id="conteo"></span>
+<main id="contenido">
+  <section id="filtros" aria-label="Filtros">
+    <input id="q" type="search" placeholder="Buscar nombre o palabra clave" aria-label="Buscar">
+    <select id="f-actor" aria-label="Tipo de actor"><option value="">Tipo de actor</option></select>
+    <select id="f-sector" aria-label="Sector"><option value="">Sector</option></select>
+    <select id="f-poliz" aria-label="Polinizadores"><option value="">Polinizadores</option></select>
+    <select id="f-estado" aria-label="Estado"><option value="">Estado</option></select>
+    <select id="f-part" aria-label="Participación"><option value="">Participación</option></select>
+    <input id="f-ofrece" class="solo-comunidad" type="search" placeholder="¿Qué ofrece?" aria-label="Qué ofrece">
+    <input id="f-busca" class="solo-comunidad" type="search" placeholder="¿Qué busca?" aria-label="Qué busca">
+    <details class="mas"><summary>Más filtros</summary>
+      <select id="f-tema" class="solo-comunidad" aria-label="Tema"><option value="">Todos los temas</option></select>
+      <select id="f-red" aria-label="Red ENCUSP"><option value="">Todas las redes ENCUSP</option></select>
+      <select id="f-act" aria-label="Actividad"><option value="">Todas las actividades</option></select>
+      <label class="solo-comunidad"><input type="checkbox" id="f-coord"> Dispuesto/a a coordinar</label>
+      <label>Índice ≥ <select id="f-idx"><option value="0">cualquiera</option><option>2</option><option>3</option><option>4</option></select></label>
+    </details>
+    <button id="limpiar" type="button">Limpiar filtros</button>
+    <span id="conteo" role="status"></span>
   </section>
 
-  <section id="tab-buscar" class="tab on"><div id="lista"></div></section>
+  <section id="tab-inicio" class="tab on">
+    <div class="hero">
+      <div class="hero-txt">
+        <h2>Una comunidad abierta por los polinizadores</h2>
+        <p class="lema">Conectar para conocer, colaborar y conservar.</p>
+        <p>Los polinizadores son fundamentales para la biodiversidad, los ecosistemas y la producción de alimentos. Su conocimiento y conservación requieren la participación de muchos sectores.</p>
+        <p>La Red de Polinizadores de México es un espacio abierto de encuentro entre personas, comunidades, organizaciones, instituciones, empresas y colectivos. Aquí puedes compartir experiencias, encontrar especialistas, conocer iniciativas, intercambiar conocimientos y construir nuevas colaboraciones.</p>
+        <p><b>Todas las personas y organizaciones interesadas en los polinizadores tienen un lugar en esta red.</b> No necesitas formación científica, pertenecer a una institución ni tener un proyecto formal.</p>
+        <div class="botones"><button class="grande" data-ir="participa">Integrarme a la red</button><button class="grande sec" data-ir="comunidad">Explorar la comunidad</button></div>
+      </div>
+      <div class="hero-iconos" aria-hidden="true"><span>🐝</span><span>🦋</span><span>🪲</span><span>🪰</span><span>🦇</span><span>🌼</span></div>
+    </div>
+    <p class="valores"><b>Conocimiento</b> · <b>Colaboración</b> · <b>Conservación</b> · <b>Participación</b></p>
+    <div id="ini-kpi" class="kpis"></div>
+    <div class="dos"><div><h3>Presencia por estado</h3><div id="ini-estados"></div></div><div><h3>Actividades próximas</h3><div id="ini-agenda"></div><h3>Recursos destacados</h3><div id="ini-recursos"></div></div></div>
+    <h3>Organizaciones e instituciones participantes</h3><div id="ini-orgs" class="chips"></div>
+  </section>
+
+  <section id="tab-comunidad" class="tab"><div id="lista"></div></section>
   <section id="tab-mapa" class="tab"><div class="ctl"><label>Nivel: <select id="map-nivel"><option value="estado">Estado</option><option value="municipio">Municipio</option></select></label></div><div id="mapa"></div><p class="nota" id="map-nota"></p></section>
-  <section id="tab-red" class="tab">
+  <section id="tab-conexiones" class="tab">
+    <p>Aquí ves cómo se relacionan las personas y organizaciones de la red. Hay tres niveles de vínculo:</p>
+    <div class="niveles">
+      <div class="card nivel"><b>A. Afinidades potenciales</b><br>Comparten temas, territorios o intereses. Es lo que muestra la visualización de abajo.</div>
+      <div class="card nivel pronto"><b>B. Conexiones establecidas</b><br>Personas que aceptaron conectarse mediante la plataforma. <span class="chip">Próximamente</span></div>
+      <div class="card nivel pronto"><b>C. Colaboraciones activas</b><br>Participan juntas en un proyecto o actividad. <span class="chip">Próximamente</span></div>
+    </div>
     <div class="ctl">
       <label>Conectar por:
-        <select id="red-modo"><option value="afinidad">Afinidad (temas y actividades)</option><option value="inst">Misma institución</option><option value="estado">Mismo estado</option></select></label>
+        <select id="red-modo"><option value="afinidad">Afinidad (temas y actividades)</option><option value="inst">Misma organización</option><option value="estado">Mismo estado</option></select></label>
       <label>Color: <select id="red-color"><option value="red">Red ENCUSP</option><option value="estado">Estado</option></select></label>
+      <button type="button" id="ver-lista" class="sec">Ver como lista accesible</button>
     </div>
-    <svg id="grafo" role="img" aria-label="Mapa de interacciones y redes"></svg>
+    <svg id="grafo" role="img" aria-label="Visualización de afinidades entre integrantes de la red"></svg>
     <div id="red-leyenda" class="leyenda"></div>
-    <p class="nota">Las líneas indican afinidad potencial (comparten temas/actividades), no colaboraciones confirmadas. El tamaño es el índice de colaboración.</p>
+    <div id="red-lista" hidden></div>
+    <p class="nota">Las líneas indican afinidad potencial (comparten temas o actividades), no colaboraciones confirmadas. El tamaño es el índice de colaboración. Haz clic en una persona para ver su perfil.</p>
   </section>
-  <section id="tab-aprende" class="tab">
-    <div class="ctl"><label>Para: <select id="ap-pub"><option value="">Todas las personas</option><option value="ciudadania">Ciudadanía</option><option value="redes">Integrantes de las redes</option></select></label>
-    <label>Tema: <select id="ap-cat"></select></label></div>
-    <div id="ap-lista"></div>
-  </section>
-  <section id="tab-actividades" class="tab">
+
+  <section id="tab-agenda" class="tab">
     <div id="ac-demo" class="aviso" hidden>Datos de demostración: las actividades son ficticias.</div>
-    <p class="nota">Eventos publicados por las personas integrantes de las redes. <a href="publicar.html">Publicar mi actividad</a></p>
+    <p class="nota">Eventos, capacitación, convocatorias y oportunidades publicados por integrantes de la red. <a href="publicar.html">Publicar una actividad</a></p>
     <div class="ctl"><input id="ac-q" type="search" placeholder="Buscar actividad" aria-label="Buscar actividad">
-      <label>Tipo: <select id="ac-tipo"><option value="">Todos</option><option>taller</option><option>curso</option><option>congreso</option><option>jornada</option><option>monitoreo</option><option>charla</option><option>otro</option></select></label>
+      <label>Categoría: <select id="ac-cat"><option value="">Todas</option><option value="eventos">Eventos</option><option value="capacitacion">Capacitación</option><option value="convocatorias">Convocatorias</option><option value="voluntariado">Voluntariado</option><option value="oportunidades">Oportunidades</option><option value="reuniones">Reuniones</option></select></label>
+      <label>Modalidad: <select id="ac-mod"><option value="">Todas</option><option>presencial</option><option>virtual</option><option>mixta</option></select></label>
       <label>Estado: <select id="ac-estado"><option value="">Todos</option></select></label>
       <label><input type="checkbox" id="ac-pasados"> Ver también pasadas</label></div>
     <div id="ac-lista"></div><h3>Fechas importantes</h3><div id="ac-fijas"></div>
   </section>
-  <section id="tab-galeria" class="tab">
-    <p class="nota">Imágenes y enlaces compartidos por integrantes, que declaran ser autores y contar con el consentimiento de las personas que aparecen. <a href="publicar.html">Compartir material</a></p>
-    <h3>Galería</h3><div id="ga-grid" class="galeria"></div>
-    <h3>Videos, redes sociales y recursos</h3>
-    <div class="ctl"><label>Tipo: <select id="en-tipo"><option value="">Todos</option><option value="video">Videos</option><option value="red_social">Redes sociales</option><option value="documento">Documentos</option><option value="sitio">Sitios</option></select></label></div>
-    <div id="en-lista"></div>
+
+  <section id="tab-conocimiento" class="tab">
+    <div class="sub" role="group" aria-label="Secciones de conocimiento">
+      <button data-sub="biblioteca" class="on">Biblioteca de conocimiento</button><button data-sub="experiencias">Experiencias de la comunidad</button>
+    </div>
+    <div id="sub-biblioteca" class="subsec">
+      <p class="nota">Guías, publicaciones, protocolos y material educativo, con sus fuentes.</p>
+      <div class="ctl"><label>Para: <select id="ap-pub"><option value="">Todas las personas</option><option value="ciudadania">Ciudadanía</option><option value="redes">Integrantes de las redes</option></select></label>
+      <label>Tema: <select id="ap-cat"></select></label></div>
+      <div id="ap-lista"></div>
+      <h3>Documentos, videos y sitios compartidos por integrantes</h3><div id="bi-lista"></div>
+    </div>
+    <div id="sub-experiencias" class="subsec" hidden>
+      <p class="nota">Proyectos, historias y fotografías de campo compartidos por la comunidad. Quienes publican declaran ser autores y contar con el consentimiento de las personas que aparecen. <a href="publicar.html">Compartir una experiencia</a></p>
+      <h3>Galería</h3><div id="ga-grid" class="galeria"></div>
+      <h3>Redes sociales e iniciativas</h3><div id="ex-lista"></div>
+    </div>
   </section>
-  <section id="tab-datos" class="tab"><div id="panorama"></div></section>
-  <section id="tab-privacidad" class="tab prose">
-    <h2>Privacidad y datos personales</h2>
+
+  <section id="tab-participa" class="tab prose">
+    <h2>Participa en la red</h2>
+    <p>Puedes sumarte como persona, organización o colectivo, institución o comunidad. Solo necesitas un correo y unos minutos. <b>No se publica nada sin tu autorización.</b></p>
+    <ol class="pasos"><li><b>Regístrate</b> con tu nombre y correo.</li><li><b>Recibe tu enlace personal</b> por correo (confirma que el correo es tuyo).</li><li><b>Completa tu perfil</b>: capacidades, intereses, ubicación y qué quieres hacer público.</li><li><b>Comparte y conecta</b>: publica actividades, recursos y experiencias.</li></ol>
+    <div class="botones"><a class="boton grande" href="registro.html">Registrarme</a><a class="boton grande sec" href="perfil.html">Ya estoy registrado: editar mi perfil</a><a class="boton grande sec" href="publicar.html">Compartir una actividad o recurso</a></div>
+  </section>
+
+  <section id="tab-acerca" class="tab prose">
+    <h2>Acerca de la red</h2>
+    <p>La red pertenece a sus integrantes, no a una universidad, empresa o dependencia gubernamental, con la finalidad de promover la conservación de los polinizadores en México, contribuyendo a la implementación de la Estrategia Nacional para la Conservación y Uso Sustentable de los Polinizadores (ENCUSP). Estos son los acuerdos de partida; son una propuesta abierta a la participación de la comunidad.</p>
+    <h3>Objetivos y principios</h3><ul><li>Facilitar el encuentro entre actores que trabajan por los polinizadores, de cualquier sector.</li><li>Valorar por igual el conocimiento académico, comunitario, productivo y tradicional.</li><li>Proteger los datos personales y respetar la decisión de cada integrante.</li></ul>
+    <h3>Criterios de participación</h3><ul><li>Pueden participar personas, organizaciones, instituciones y comunidades interesadas en los polinizadores.</li><li>No se exige formación científica ni afiliación institucional.</li><li>La verificación sirve para confirmar la identidad o representación declarada, no para jerarquizar saberes.</li></ul>
+    <h3>Código de convivencia</h3><ul><li>Trato respetuoso, sin discriminación ni acoso.</li><li>No usar la red para venta de productos ni publicidad no solicitada.</li><li>Reconocer la autoría y los saberes de las comunidades.</li></ul>
+    <h3>Publicación de contenidos y moderación</h3><ul><li>Las actividades, imágenes y enlaces se revisan antes de aparecer.</li><li>Las imágenes exigen autoría y consentimiento de las personas que aparecen; no se publican imágenes de menores.</li><li>Cualquier persona puede pedir que se retire un contenido.</li></ul>
+    <h3 id="privacidad">Privacidad y datos personales</h3>
     <ul>
-      <li>Solo aparecen personas que <b>dieron su consentimiento</b> expreso para publicar su perfil profesional.</li>
-      <li>Nunca se publican domicilios; la ubicación es por estado.</li>
-      <li>El correo y el teléfono <b>no se muestran</b> salvo que la persona lo haya autorizado. Por defecto, el contacto se hace con un formulario que reenvía tu mensaje sin revelar su correo.</li>
+      <li>Solo aparecen personas que <b>dieron su consentimiento</b> expreso para publicar su perfil.</li>
+      <li>Nunca se publican domicilios; la ubicación es por estado y, si la persona lo decide, municipio.</li>
+      <li>El correo y el teléfono <b>no se muestran</b> salvo que la persona lo haya autorizado. Por defecto, el contacto se hace con un formulario que reenvía el mensaje sin revelar el correo.</li>
       <li>Puedes pedir la <b>corrección o eliminación</b> de tu perfil en cualquier momento (derechos ARCO).</li>
-      <li>Cada integrante recibe un <b>enlace personal</b> para completar su perfil, subir su foto y decidir qué se publica; puede retirarlo o borrarlo cuando quiera.</li>
       <li>Consulta el aviso completo en el repositorio: <code>docs/PRIVACIDAD.md</code>.</li>
     </ul>
+    <h3>Administración y decisiones</h3><p class="nota">Pendiente de definir con la comunidad: quién administra la red, cómo se toman decisiones y cómo se participa en su evolución.</p>
   </section>
 </main>
 <dialog id="dlg"><form method="dialog" id="dlg-body"></form></dialog>
-<footer>Proyecto abierto · código bajo licencia MIT · <a href="https://github.com/" id="repo-link">Repositorio</a></footer>
+<footer><a href="#" data-ir="acerca">Acerca de la red y gobernanza</a> · <a href="#" data-ir="privacidad">Privacidad</a> · Proyecto abierto, código bajo licencia MIT · <a href="https://github.com/bagrisinfo-Li/Polinizadores" id="repo-link" rel="noopener">Repositorio</a></footer>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/d3.min.js"></script>
 <script src="config.js"></script>

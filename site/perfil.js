@@ -6,7 +6,7 @@
   if (params.get("error")) $("#msg-error").textContent = "El enlace no es válido o ya venció.";
 
   const r = await api("GET", "/api/yo").catch(() => ({ ok: false, status: 0 }));
-  if (r.status === 404 || r.status === 0) {   // sitio estatico sin API (demostracion)
+  if ([404, 501, 0].includes(r.status)) {   // sitio estatico sin API (demostracion)
     $("#demo").hidden = false; return;
   }
   if (!r.ok) { $("#pedir").hidden = false; $("#f-enlace").onsubmit = async (e) => { e.preventDefault(); const x = await api("POST", "/api/enlace", { correo: $("#correo").value }); $("#est-enlace").textContent = x.ok ? "Si el correo está registrado, recibirás un enlace en unos minutos." : "Intenta más tarde."; }; return; }
@@ -17,6 +17,9 @@
   const checks = (cont, items, marcados, name) => { $(cont).innerHTML = ""; items.forEach(([v, t]) => { const l = document.createElement("label"), i = document.createElement("input"); i.type = "checkbox"; i.value = v; i.name = name; i.checked = marcados.map(String).includes(String(v)); l.append(i, " " + t); $(cont).append(l); }); };
   const vals = (name) => [...document.querySelectorAll(`input[name=${name}]:checked`)].map((i) => i.value);
   checks("#estados", [...Object.keys(muni), "Nacional", "Otro país"].map((e) => [e, e]), yo.estados, "estados");
+  for (const [id, lista] of [["tipo_actor", tax.tipos_actor], ["sector", tax.sectores]]) lista.forEach((x) => $("#" + id).append(new Option(x, x)));
+  checks("#polinizadores", tax.polinizadores.map((x) => [x, x]), yo.polinizadores || [], "polinizadores");
+  checks("#participacion", tax.participacion.map((x) => [x, x]), yo.participacion || [], "participacion");
   checks("#redes", Object.entries(tax.redes).map(([k, t]) => [k, `Red ${k}: ${t}`]), yo.redes, "redes");
   checks("#temas", Object.entries(tax.temas).map(([k, t]) => [k, `${k}. ${t}`]), yo.temas, "temas");
   checks("#actividades", tax.actividades.map((a) => [a, a]), yo.actividades, "actividades");
@@ -29,7 +32,7 @@
   $("#estados").addEventListener("change", llenarMunicipios); llenarMunicipios();
 
   const set = (id, v) => { $(id).value = v ?? ""; };
-  set("#nombre", yo.nombre); set("#institucion", yo.institucion); set("#descripcion", yo.descripcion); set("#ofrezco", yo.ofrezco); set("#busco", yo.busco);
+  set("#tipo_actor", yo.tipo_actor); set("#sector", yo.sector); set("#nombre", yo.nombre); set("#institucion", yo.institucion); set("#descripcion", yo.descripcion); set("#ofrezco", yo.ofrezco); set("#busco", yo.busco);
   for (const k of ["orcid", "web", "linkedin", "instagram"]) set("#" + k, yo.enlaces[k]);
   for (const k of ["coordina", "publicar", "mostrar_correo", "mostrar_whatsapp"]) $("#" + k).checked = yo[k];
   if (yo.tiene_telefono) $("#telefono").placeholder = "Ya registrado (déjalo vacío para conservarlo)";
@@ -49,7 +52,7 @@
   $("#perfil").onsubmit = async (e) => {
     e.preventDefault();
     const body = { nombre: $("#nombre").value, institucion: $("#institucion").value, descripcion: $("#descripcion").value, ofrezco: $("#ofrezco").value, busco: $("#busco").value,
-      estados: vals("estados"), municipio_cve: $("#municipio").value, redes: vals("redes"), temas: vals("temas"), actividades: vals("actividades"), coordina: $("#coordina").checked,
+      tipo_actor: $("#tipo_actor").value, sector: $("#sector").value, polinizadores: vals("polinizadores"), participacion: vals("participacion"), estados: vals("estados"), municipio_cve: $("#municipio").value, redes: vals("redes"), temas: vals("temas"), actividades: vals("actividades"), coordina: $("#coordina").checked,
       enlaces: Object.fromEntries(["orcid", "web", "linkedin", "instagram"].map((k) => [k, $("#" + k).value.trim()])),
       publicar: $("#publicar").checked, mostrar_correo: $("#mostrar_correo").checked, mostrar_whatsapp: $("#mostrar_whatsapp").checked };
     if ($("#telefono").value.trim() || !yo.tiene_telefono) body.telefono = $("#telefono").value;

@@ -11,7 +11,7 @@ import { enviar } from "./correo.js";
 const GAL = path.join(PUBLIC_DIR, "fotos", "galeria");
 mkdirSync(GAL, { recursive: true });
 
-export const TIPOS_EVENTO = ["taller", "curso", "congreso", "jornada", "monitoreo", "charla", "otro"];
+export const TIPOS_EVENTO = ["taller", "curso", "congreso", "jornada", "monitoreo", "charla", "convocatoria", "voluntariado", "oportunidad", "reunion", "otro"];
 export const MODALIDADES = ["presencial", "virtual", "mixta"];
 export const TIPOS_ENLACE = ["video", "red_social", "documento", "sitio"];
 const HOSTS = {
@@ -36,7 +36,7 @@ export function urlSegura(u, tipo) {
 const estatusInicial = () => (MODERACION === "automatica" ? "publicado" : "pendiente");
 async function avisarAdmin(que, persona) {
   if (MODERACION === "automatica" || !ADMIN_EMAIL) return;
-  await enviar({ to: ADMIN_EMAIL, subject: "[Directorio] Contenido pendiente de revisar", text: `${persona.nombre} propuso ${que}.\n\nRevisa con:\n  docker exec polinizadores-api node scripts/moderar.js listar\n\nSitio: ${BASE_URL}` }).catch(() => {});
+  await enviar({ to: ADMIN_EMAIL, subject: "[Red de Polinizadores] Contenido pendiente de revisar", text: `${persona.nombre} propuso ${que}.\n\nRevisa con:\n  docker exec polinizadores-api node scripts/moderar.js listar\n\nSitio: ${BASE_URL}` }).catch(() => {});
 }
 const cuenta = (t, pid) => db.prepare(`SELECT count(*) c FROM ${t} WHERE persona_id=? AND estatus <> 'rechazado'`).get(pid).c;
 
@@ -60,8 +60,8 @@ export function registrarPublicaciones(app, requiere) {
     let url = ""; if (b.url) { url = urlSegura(b.url); if (!url) throw err(400, "El enlace debe ser https:// válido"); }
     if (cuenta("eventos", req.persona.id) >= LIMITES.eventos) throw err(429, "Alcanzaste el máximo de eventos");
     const id = idPublico(), st = estatusInicial();
-    db.prepare("INSERT INTO eventos (id, persona_id, titulo, tipo, fecha_inicio, fecha_fin, modalidad, estado_geo, lugar, descripcion, url, estatus) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-      .run(id, req.persona.id, titulo, tipo, ini, fin || null, mod, txt(b.estado, 40), txt(b.lugar, 120), txt(b.descripcion, 600), url, st);
+    db.prepare("INSERT INTO eventos (id, persona_id, titulo, tipo, fecha_inicio, fecha_fin, modalidad, estado_geo, lugar, descripcion, url, costo, publico, estatus) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+      .run(id, req.persona.id, titulo, tipo, ini, fin || null, mod, txt(b.estado, 40), txt(b.lugar, 120), txt(b.descripcion, 600), url, txt(b.costo, 60), txt(b.publico, 100), st);
     exportarActividades(); await avisarAdmin(`el evento "${titulo}"`, req.persona);
     return { ok: true, id, estatus: st };
   });

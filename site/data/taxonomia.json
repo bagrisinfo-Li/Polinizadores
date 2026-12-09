@@ -30,5 +30,42 @@
   "Meliponicultura",
   "Uso responsable o reducción de plaguicidas",
   "Regulación o normatividad"
+ ],
+ "tipos_actor": [
+  "Persona investigadora",
+  "Productor/a o apicultor/a",
+  "Comunidad o pueblo originario",
+  "Organización de la sociedad civil",
+  "Gobierno o institución pública",
+  "Empresa",
+  "Docente o educador/a",
+  "Ciudadanía",
+  "Otro"
+ ],
+ "sectores": [
+  "Academia",
+  "Sociedad civil",
+  "Productivo",
+  "Público",
+  "Privado",
+  "Comunitario"
+ ],
+ "polinizadores": [
+  "Abejas nativas",
+  "Abejas melíferas",
+  "Mariposas",
+  "Polillas",
+  "Moscas",
+  "Escarabajos",
+  "Colibríes",
+  "Murciélagos",
+  "Otros"
+ ],
+ "participacion": [
+  "Capacitación",
+  "Investigación",
+  "Asesoría",
+  "Voluntariado",
+  "Colaboración en proyectos"
  ]
 }
